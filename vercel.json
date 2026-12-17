@@ -1,0 +1,348 @@
+{
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "framework": null,
+ "buildCommand": "",
+ "outputDirectory": "public",
+ "redirects": [
+  {
+   "source": "/contact",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/contact/",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/recommendations",
+   "destination": "/#voices",
+   "permanent": true
+  },
+  {
+   "source": "/recommendations/",
+   "destination": "/#voices",
+   "permanent": true
+  },
+  {
+   "source": "/web-building",
+   "destination": "/#website-building",
+   "permanent": true
+  },
+  {
+   "source": "/web-building/",
+   "destination": "/#website-building",
+   "permanent": true
+  },
+  {
+   "source": "/landing-page",
+   "destination": "/#website-building",
+   "permanent": true
+  },
+  {
+   "source": "/landing-page/",
+   "destination": "/#website-building",
+   "permanent": true
+  },
+  {
+   "source": "/privacy-policy",
+   "destination": "/#privacy",
+   "permanent": true
+  },
+  {
+   "source": "/privacy-policy/",
+   "destination": "/#privacy",
+   "permanent": true
+  },
+  {
+   "source": "/remarketing",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/remarketing/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/hello-world",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/hello-world/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/thank-you",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/thank-you/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/calendar-thank-you",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/calendar-thank-you/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/thank-you-page-consultation",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/thank-you-page-consultation/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/שיחת-אפיון",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/שיחת-אפיון/",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F/",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/שיחת-אפיון-2",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-2",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/שיחת-אפיון-2/",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-2/",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/שיחת-אפיון-3",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-3",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/שיחת-אפיון-3/",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-3/",
+   "destination": "/#contact",
+   "permanent": true
+  },
+  {
+   "source": "/התחברות-משתמש",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/%D7%94%D7%AA%D7%97%D7%91%D7%A8%D7%95%D7%AA-%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/התחברות-משתמש/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/%D7%94%D7%AA%D7%97%D7%91%D7%A8%D7%95%D7%AA-%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/category/:p*",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/author/:p*",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/feed",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/feed/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/comments/feed/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/wp-login.php",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/wp-admin/:p*",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/xmlrpc.php",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/sitemap_index.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  },
+  {
+   "source": "/post-sitemap.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  },
+  {
+   "source": "/page-sitemap.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  },
+  {
+   "source": "/e-landing-page-sitemap.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  },
+  {
+   "source": "/category-sitemap.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  },
+  {
+   "source": "/author-sitemap.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  },
+  {
+   "source": "/wp-sitemap.xml",
+   "destination": "/sitemap.xml",
+   "permanent": true
+  }
+ ],
+ "rewrites": [
+  {
+   "source": "/גיל-שויד",
+   "destination": "/gil-shvid/index.html"
+  },
+  {
+   "source": "/גיל-שויד/",
+   "destination": "/gil-shvid/index.html"
+  },
+  {
+   "source": "/%D7%92%D7%99%D7%9C-%D7%A9%D7%95%D7%99%D7%93",
+   "destination": "/gil-shvid/index.html"
+  },
+  {
+   "source": "/%D7%92%D7%99%D7%9C-%D7%A9%D7%95%D7%99%D7%93/",
+   "destination": "/gil-shvid/index.html"
+  },
+  {
+   "source": "/אייל-גבאי",
+   "destination": "/eyal-gabay/index.html"
+  },
+  {
+   "source": "/אייל-גבאי/",
+   "destination": "/eyal-gabay/index.html"
+  },
+  {
+   "source": "/%D7%90%D7%99%D7%99%D7%9C-%D7%92%D7%91%D7%90%D7%99",
+   "destination": "/eyal-gabay/index.html"
+  },
+  {
+   "source": "/%D7%90%D7%99%D7%99%D7%9C-%D7%92%D7%91%D7%90%D7%99/",
+   "destination": "/eyal-gabay/index.html"
+  }
+ ],
+ "crons": [
+  {
+   "path": "/api/keepalive",
+   "schedule": "17 6 * * *"
+  }
+ ],
+ "headers": [
+  {
+   "source": "/(.*)",
+   "headers": [
+    {
+     "key": "X-Content-Type-Options",
+     "value": "nosniff"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "strict-origin-when-cross-origin"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "SAMEORIGIN"
+    },
+    {
+     "key": "Permissions-Policy",
+     "value": "camera=(), microphone=(), geolocation=()"
+    },
+    {
+     "key": "Strict-Transport-Security",
+     "value": "max-age=31536000; includeSubDomains"
+    }
+   ]
+  },
+  {
+   "source": "/(logos|proj|ppl|res|wp-content|wp-includes)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=2592000"
+    }
+   ]
+  },
+  {
+   "source": "/(.*)\\.(js|css)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=0, must-revalidate"
+    }
+   ]
+  }
+ ]
+}
