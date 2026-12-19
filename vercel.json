@@ -258,40 +258,136 @@
    "source": "/wp-sitemap.xml",
    "destination": "/sitemap.xml",
    "permanent": true
-  }
- ],
- "rewrites": [
+  },
+  {
+   "source": "/boarderline",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/boarderline/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/la-goffre",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/la-goffre/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/marie-bikinis",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/marie-bikinis/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/daizys",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/daizys/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/hopa-dogs",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/hopa-dogs/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/business-cards",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/business-cards/",
+   "destination": "/",
+   "permanent": true
+  },
   {
    "source": "/גיל-שויד",
-   "destination": "/gil-shvid/index.html"
+   "destination": "/",
+   "permanent": true
   },
   {
    "source": "/גיל-שויד/",
-   "destination": "/gil-shvid/index.html"
+   "destination": "/",
+   "permanent": true
   },
   {
    "source": "/%D7%92%D7%99%D7%9C-%D7%A9%D7%95%D7%99%D7%93",
-   "destination": "/gil-shvid/index.html"
+   "destination": "/",
+   "permanent": true
   },
   {
    "source": "/%D7%92%D7%99%D7%9C-%D7%A9%D7%95%D7%99%D7%93/",
-   "destination": "/gil-shvid/index.html"
+   "destination": "/",
+   "permanent": true
   },
   {
    "source": "/אייל-גבאי",
-   "destination": "/eyal-gabay/index.html"
+   "destination": "/",
+   "permanent": true
   },
   {
    "source": "/אייל-גבאי/",
-   "destination": "/eyal-gabay/index.html"
+   "destination": "/",
+   "permanent": true
   },
   {
    "source": "/%D7%90%D7%99%D7%99%D7%9C-%D7%92%D7%91%D7%90%D7%99",
-   "destination": "/eyal-gabay/index.html"
+   "destination": "/",
+   "permanent": true
   },
   {
    "source": "/%D7%90%D7%99%D7%99%D7%9C-%D7%92%D7%91%D7%90%D7%99/",
-   "destination": "/eyal-gabay/index.html"
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/gil-shvid",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/gil-shvid/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/eyal-gabay",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/eyal-gabay/",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/wp-content/:p*",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/wp-includes/:p*",
+   "destination": "/",
+   "permanent": true
   }
  ],
  "crons": [
@@ -327,15 +423,6 @@
    ]
   },
   {
-   "source": "/(logos|proj|ppl|res|wp-content|wp-includes)/(.*)",
-   "headers": [
-    {
-     "key": "Cache-Control",
-     "value": "public, max-age=2592000"
-    }
-   ]
-  },
-  {
    "source": "/(.*)\\.(js|css)",
    "headers": [
     {
@@ -343,6 +430,18 @@
      "value": "public, max-age=0, must-revalidate"
     }
    ]
+  },
+  {
+   "source": "/(logos|proj|ppl|res)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=2592000"
+    }
+   ]
   }
+ ],
+ "regions": [
+  "fra1"
  ]
 }
