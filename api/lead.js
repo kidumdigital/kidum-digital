@@ -9,6 +9,10 @@
 //   SUPABASE_KEY        publishable key (can only call submit_lead with the secret above)
 //   CRM_WEBHOOK_URL     optional: Pix Digital / own CRM incoming-lead URL
 //   CRM_WEBHOOK_TOKEN   optional: Bearer token for the CRM
+//   New-lead alerts (each one is optional; a failed alert never blocks the lead):
+//   NTFY_TOPIC          secret topic name on ntfy.sh -> push notification in the ntfy phone app
+//   CALLMEBOT_PHONE + CALLMEBOT_KEY   WhatsApp message to the owner via CallMeBot
+//   RESEND_API_KEY + NOTIFY_EMAIL     e-mail to the owner via Resend (NOTIFY_FROM optional)
 import crypto from 'node:crypto';
 
 const MIN_FILL_MS = 2500;          // humans need at least a few seconds to fill 3 fields
@@ -113,5 +117,33 @@ export default async function handler(req, res) {
   }
 
   if (!saved && !forwarded) return res.status(502).json({ ok: false });
+
+  // 7. alert the owner (push + WhatsApp + e-mail), in parallel, max ~6 s
+  await notify(lead).catch((e) => console.error('notify error', e.message));
   return res.status(200).json({ ok: true });
+}
+
+const PAGE_NAMES = { home: 'דף הבית', 'services/paid-advertising': 'קידום ממומן', 'services/website-building': 'בניית אתרים', 'services/crm-automation': 'CRM ואוטומציות', 'services/ai-agents': 'סוכני AI', 'services/seo': 'קידום אורגני', 'services/social-media': 'סושיאל ותוכן', about: 'מי אנחנו' };
+const htmlEsc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function intlPhone(p) { const d = String(p).replace(/\D/g, ''); return d.startsWith('0') ? '972' + d.slice(1) : d; }
+
+async function notify(lead) {
+  const env = process.env, tel = intlPhone(lead.phone);
+  const src = [lead.utm.utm_source, lead.utm.utm_campaign].filter(Boolean).join(' / ') || (lead.utm.gclid ? 'Google Ads' : lead.utm.fbclid ? 'Meta' : '');
+  const rows = [['שם', lead.name], ['טלפון', lead.phone], ['עסק', lead.business], ['מייל', lead.email], ['שירותים', lead.services.join(', ')], ['תקציב', lead.budget],
+    ['עמוד', PAGE_NAMES[lead.page] || lead.page], ['מקור', src]].filter(([, v]) => v);
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+  const timed = (url, opt = {}) => fetch(url, { ...opt, signal: AbortSignal.timeout(6000) }).then((r) => { if (!r.ok) throw new Error(url.split('/')[2] + ' ' + r.status); });
+  const jobs = [];
+  if (env.NTFY_TOPIC) jobs.push(timed('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+    topic: env.NTFY_TOPIC, title: `⚡ ליד חדש: ${lead.name}`, message: text, priority: 5, tags: ['zap'],
+    click: `https://wa.me/${tel}`, actions: [{ action: 'view', label: 'וואטסאפ ללקוח', url: `https://wa.me/${tel}` }, { action: 'view', label: 'חיוג', url: `tel:+${tel}` }] }) }));
+  if (env.CALLMEBOT_PHONE && env.CALLMEBOT_KEY) jobs.push(timed(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(env.CALLMEBOT_PHONE)}&apikey=${encodeURIComponent(env.CALLMEBOT_KEY)}&text=${encodeURIComponent(`⚡ *ליד חדש מהאתר*\n${text}\n\nלחזרה ללקוח: https://wa.me/${tel}`)}`));
+  if (env.RESEND_API_KEY && env.NOTIFY_EMAIL) jobs.push(timed('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}` }, body: JSON.stringify({
+    from: env.NOTIFY_FROM || 'Kidum Digital <onboarding@resend.dev>', to: [env.NOTIFY_EMAIL], subject: `⚡ ליד חדש מהאתר: ${lead.name} (${lead.business})`,
+    ...(lead.email ? { reply_to: lead.email } : {}),
+    html: `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px"><h2 style="margin:0 0 12px">⚡ ליד חדש מהאתר</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><td style="color:#667">${k}</td><td><b>${htmlEsc(v)}</b></td></tr>`).join('')}</table>
+<p><a href="tel:+${tel}">📞 חיוג</a> · <a href="https://wa.me/${tel}">💬 וואטסאפ ללקוח</a></p></div>` }) }));
+  const out = await Promise.allSettled(jobs);
+  out.forEach((r) => r.status === 'rejected' && console.error('notify failed', r.reason && r.reason.message));
 }

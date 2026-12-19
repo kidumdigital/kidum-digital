@@ -5,6 +5,66 @@
  "outputDirectory": "public",
  "redirects": [
   {
+   "source": "/seo",
+   "destination": "/services/seo",
+   "permanent": true
+  },
+  {
+   "source": "/about-us",
+   "destination": "/about",
+   "permanent": true
+  },
+  {
+   "source": "/terms-of-use",
+   "destination": "/terms",
+   "permanent": true
+  },
+  {
+   "source": "/accessibility-statement",
+   "destination": "/a11y-statement",
+   "permanent": true
+  },
+  {
+   "source": "/accessibility",
+   "destination": "/a11y-statement",
+   "permanent": true
+  },
+  {
+   "source": "/index.html",
+   "destination": "/",
+   "permanent": true
+  },
+  {
+   "source": "/services",
+   "destination": "/#services",
+   "permanent": false
+  },
+  {
+   "source": "/social-media",
+   "destination": "/services/social-media",
+   "permanent": true
+  },
+  {
+   "source": "/ai-agents",
+   "destination": "/services/ai-agents",
+   "permanent": true
+  },
+  {
+   "source": "/crm-automation",
+   "destination": "/services/crm-automation",
+   "permanent": true
+  },
+  {
+   "source": "/website-building",
+   "destination": "/services/website-building",
+   "permanent": true
+  },
+  {
+   "source": "/paid-advertising",
+   "destination": "/services/paid-advertising",
+   "permanent": true
+  },
+  {
    "source": "/contact",
    "destination": "/#contact",
    "permanent": true
@@ -26,32 +86,32 @@
   },
   {
    "source": "/web-building",
-   "destination": "/#website-building",
+   "destination": "/services/website-building",
    "permanent": true
   },
   {
    "source": "/web-building/",
-   "destination": "/#website-building",
+   "destination": "/services/website-building",
    "permanent": true
   },
   {
    "source": "/landing-page",
-   "destination": "/#website-building",
+   "destination": "/services/website-building",
    "permanent": true
   },
   {
    "source": "/landing-page/",
-   "destination": "/#website-building",
+   "destination": "/services/website-building",
    "permanent": true
   },
   {
    "source": "/privacy-policy",
-   "destination": "/#privacy",
+   "destination": "/privacy",
    "permanent": true
   },
   {
    "source": "/privacy-policy/",
-   "destination": "/#privacy",
+   "destination": "/privacy",
    "permanent": true
   },
   {
@@ -443,5 +503,13 @@
  ],
  "regions": [
   "fra1"
+ ],
+ "cleanUrls": true,
+ "trailingSlash": false,
+ "rewrites": [
+  {
+   "source": "/services/:slug/:n(\\d+)",
+   "destination": "/services/:slug"
+  }
  ]
 }
