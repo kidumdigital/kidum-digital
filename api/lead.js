@@ -119,7 +119,13 @@ export default async function handler(req, res) {
   if (!saved && !forwarded) return res.status(502).json({ ok: false });
 
   // 7. alert the owner (push + WhatsApp + e-mail), in parallel, max ~6 s
-  await notify(lead).catch((e) => console.error('notify error', e.message));
+  const result = await notify(lead).catch((e) => 'error:' + e.message);
+  console.log('lead alerts', result);
+  if (saved && id) await fetch(`${process.env.SUPABASE_URL}/rest/v1/rpc/set_lead_notify`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: process.env.SUPABASE_KEY, Authorization: `Bearer ${process.env.SUPABASE_KEY}` },
+    body: JSON.stringify({ p_id: id, p_result: result, secret: process.env.LEAD_DB_SECRET }),
+  }).catch(() => {});
   return res.status(200).json({ ok: true });
 }
 
@@ -133,17 +139,21 @@ async function notify(lead) {
   const rows = [['שם', lead.name], ['טלפון', lead.phone], ['עסק', lead.business], ['מייל', lead.email], ['שירותים', lead.services.join(', ')], ['תקציב', lead.budget],
     ['עמוד', PAGE_NAMES[lead.page] || lead.page], ['מקור', src]].filter(([, v]) => v);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
-  const timed = (url, opt = {}) => fetch(url, { ...opt, signal: AbortSignal.timeout(6000) }).then((r) => { if (!r.ok) throw new Error(url.split('/')[2] + ' ' + r.status); });
+  const timed = (name, url, opt = {}) => fetch(url, { ...opt, signal: AbortSignal.timeout(6000) })
+    .then(async (r) => `${name}:${r.status}` + (r.ok ? '' : ' ' + (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 80)))
+    .catch((e) => `${name}:fail ${e.message}`.slice(0, 100));
   const jobs = [];
-  if (env.NTFY_TOPIC) jobs.push(timed('https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+  if (!env.NTFY_TOPIC) jobs.push('push:off');
+  if (!(env.CALLMEBOT_PHONE && env.CALLMEBOT_KEY)) jobs.push('wa:off');
+  if (!(env.RESEND_API_KEY && env.NOTIFY_EMAIL)) jobs.push('mail:off');
+  if (env.NTFY_TOPIC) jobs.push(timed('push', 'https://ntfy.sh/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
     topic: env.NTFY_TOPIC, title: `⚡ ליד חדש: ${lead.name}`, message: text, priority: 5, tags: ['zap'],
-    click: `https://wa.me/${tel}`, actions: [{ action: 'view', label: 'וואטסאפ ללקוח', url: `https://wa.me/${tel}` }, { action: 'view', label: 'חיוג', url: `tel:+${tel}` }] }) }));
-  if (env.CALLMEBOT_PHONE && env.CALLMEBOT_KEY) jobs.push(timed(`https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(env.CALLMEBOT_PHONE)}&apikey=${encodeURIComponent(env.CALLMEBOT_KEY)}&text=${encodeURIComponent(`⚡ *ליד חדש מהאתר*\n${text}\n\nלחזרה ללקוח: https://wa.me/${tel}`)}`));
-  if (env.RESEND_API_KEY && env.NOTIFY_EMAIL) jobs.push(timed('https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}` }, body: JSON.stringify({
+    click: `https://wa.me/${tel}`, actions: [{ action: 'view', label: 'וואטסאפ ללקוח', url: `https://wa.me/${tel}` }] }) }));
+  if (env.CALLMEBOT_PHONE && env.CALLMEBOT_KEY) jobs.push(timed('wa', `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(env.CALLMEBOT_PHONE)}&apikey=${encodeURIComponent(env.CALLMEBOT_KEY)}&text=${encodeURIComponent(`⚡ *ליד חדש מהאתר*\n${text}\n\nלחזרה ללקוח: https://wa.me/${tel}`)}`));
+  if (env.RESEND_API_KEY && env.NOTIFY_EMAIL) jobs.push(timed('mail', 'https://api.resend.com/emails', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.RESEND_API_KEY}` }, body: JSON.stringify({
     from: env.NOTIFY_FROM || 'Kidum Digital <onboarding@resend.dev>', to: [env.NOTIFY_EMAIL], subject: `⚡ ליד חדש מהאתר: ${lead.name} (${lead.business})`,
     ...(lead.email ? { reply_to: lead.email } : {}),
     html: `<div dir="rtl" style="font-family:Arial,sans-serif;font-size:16px"><h2 style="margin:0 0 12px">⚡ ליד חדש מהאתר</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><td style="color:#667">${k}</td><td><b>${htmlEsc(v)}</b></td></tr>`).join('')}</table>
 <p><a href="tel:+${tel}">📞 חיוג</a> · <a href="https://wa.me/${tel}">💬 וואטסאפ ללקוח</a></p></div>` }) }));
-  const out = await Promise.allSettled(jobs);
-  out.forEach((r) => r.status === 'rejected' && console.error('notify failed', r.reason && r.reason.message));
+  return (await Promise.all(jobs)).join(' | ');
 }
