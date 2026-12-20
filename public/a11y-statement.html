@@ -92,8 +92,7 @@ button{font-family:inherit}
 .cur-ring.hov{width:26px;height:26px;margin:-13px;border-color:#12D8C8aa;background:#12D8C814}
 .cur-ring svg{display:none}
 .cur-dot{transition:width .2s,height .2s,margin .2s,background .2s,border-radius .2s}
-.cur-dot.hov{width:12px;height:16px;margin:-8px -6px;border-radius:0;background:var(--light);box-shadow:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.5 1.5L4 14h7l-1.5 8.5L20 9.5h-7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.5 1.5L4 14h7l-1.5 8.5L20 9.5h-7z'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px #12D8C8);animation:cbz .5s ease-in-out}
-@keyframes cbz{30%{rotate:-18deg;scale:1.25}70%{rotate:12deg}}
+.cur-dot.hov{width:6px;height:6px;margin:-3px;box-shadow:0 0 0 3px #12D8C855,0 0 12px #12D8C8}
 html.cc,html.cc a,html.cc button,html.cc summary,html.cc label{cursor:none}
 html.cc .cur-dot,html.cc .cur-ring{opacity:1}
 .trail{position:fixed;z-index:249;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:var(--light);pointer-events:none;animation:trail .5s ease-out forwards}
@@ -2155,7 +2154,7 @@ if(fine){addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;$('cdot').
  const t=e.target.closest('.exc')?null:e.target.closest('a,button,summary,label,.rc2,.tab');$('cring').classList.toggle('hov',!!t);$('cdot').classList.toggle('hov',!!t);
  const inp=e.target.closest('input,textarea,select');Hd.classList.toggle('cc',fine&&!sysReduce&&!Hd.classList.contains('bigc')&&!inp);
  const now=performance.now();if(!still&&Hd.classList.contains('cc')&&now-lastT>45){lastT=now;const d=document.createElement('i');d.className='trail';d.style.left=cx+'px';d.style.top=cy+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),520)}},{passive:true});
- const rl=()=>{rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;$('cring').style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(rl)};rl()}
+ const rl=()=>{rx+=(cx-rx)*.35;ry+=(cy-ry)*.35;$('cring').style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(rl)};rl()}
 
 /* button spark burst */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.btn');if(!b||still)return;
