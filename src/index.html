@@ -175,7 +175,7 @@ html.cc .cur-dot,html.cc .cur-ring{opacity:1}
 .mfoot .btn{width:100%}
 .mnav .mfoot small{color:var(--mute);text-align:center}
 /* intro: the night splits */
-#intro{position:relative;height:360vh;background:#fff}
+#intro{position:relative;height:230vh;background:#fff}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
 .pattern{position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='96' viewBox='0 0 90 96'%3E%3Cpath d='M47 18L33 40h10l-3 18 15-24H45z' fill='%2312D8C8' fill-opacity='.09'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(90deg,#000,transparent 70%);mask-image:linear-gradient(90deg,#000,transparent 70%)}
@@ -2012,7 +2012,7 @@ addEventListener('popstate',()=>setTimeout(docTitle,450));setTimeout(docTitle,0)
 
 /* smooth scroll */
 let lenis=null;
-try{if(!sysReduce&&window.Lenis){lenis=new Lenis({duration:1.05,smoothWheel:true});const lr=t=>{lenis.raf(t);requestAnimationFrame(lr)};requestAnimationFrame(lr)}}catch(e){lenis=null}
+try{if(!sysReduce&&window.Lenis){lenis=new Lenis({duration:.9,smoothWheel:true});const lr=t=>{lenis.raf(t);requestAnimationFrame(lr)};requestAnimationFrame(lr)}}catch(e){lenis=null}
 function lenisStop(on){if(!lenis)return;on?lenis.stop():lenis.start()}
 function smoothTo(target){holdSkip=performance.now()+2500;if(lenis){lenis.scrollTo(target,{offset:typeof target==='number'?0:-90,duration:1.2})}else if(typeof target==='number')scrollTo({top:target,behavior:go});else target.scrollIntoView({behavior:go,block:'start'})}
 function jumpTop(){holdSkip=performance.now()+1500;if(lenis)lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0);setTimeout(()=>{if(scrollY>5){if(lenis)lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0)}},60)}
@@ -2117,9 +2117,6 @@ function zapCheck(){if(sysReduce||still||document.body.classList.contains('page'
 let holdDone=false,prevY=0,holdOn=false,holdSkip=0;
 function holdCheck(){if(sysReduce||still||document.body.classList.contains('page')){prevY=scrollY;return}if(performance.now()<holdSkip){prevY=scrollY;holdDone=true;return}const end=intro.offsetTop+intro.offsetHeight-innerHeight,y=scrollY;
  if(y<end-innerHeight*.8)holdDone=false;
- if(!holdDone&&!holdOn&&prevY<end&&y>end+30){holdDone=true;holdOn=true;
-  if(lenis){lenis.stop();lenis.scrollTo(end,{duration:.5,force:true,lock:true});setTimeout(()=>{if(Math.abs(scrollY-end)>40)lenis.scrollTo(end,{immediate:true,force:true})},560);setTimeout(()=>{lenis.start();holdOn=false},1100)}
-  else{scrollTo(0,end);Hd.style.overflow='hidden';document.body.style.overflow='hidden';setTimeout(()=>{Hd.style.overflow='';document.body.style.overflow='';holdOn=false},1100)}}
  prevY=y}
 function onScroll(){const pg=document.body.classList.contains('page');introUpdate();zapCheck();holdCheck();$('top').classList.toggle('light',pg||P>.8||scrollY>intro.offsetHeight);
  const max=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${max>0?scrollY/max:0})`;$('totop').classList.toggle('on',scrollY>600);if(!pg){method();phone();stackInd()}}
