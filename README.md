@@ -19,3 +19,9 @@ Secrets live only in Vercel env: `LEAD_TOKEN_SECRET`, `LEAD_DB_SECRET`, `SUPABAS
 - URLs: `/services/paid-advertising|website-building|crm-automation|ai-agents|seo|social-media`, `/about`, `/privacy`, `/terms`, `/cookies`, `/a11y-statement`.
   Old `#hash` links are converted in the browser; old WordPress URLs are 308-redirected in `vercel.json`.
 - New-lead alerts (`api/lead.js`): Vercel env `NTFY_TOPIC` (push), `CALLMEBOT_PHONE` + `CALLMEBOT_KEY` (WhatsApp), `RESEND_API_KEY` + `NOTIFY_EMAIL` (e-mail).
+
+## Guides hub (/guides)
+- Articles live in `src/guides/`: one `<slug>.html` body per guide + its entry in `guides.json` (title, SEO title, description, summary bullets, FAQ, service, date; add `updated` when you revise).
+- `scripts/guides.cjs` (run by the build) writes `public/guides/*.html`, `public/guides.html` and `public/guides/feed.xml`, and adds them to the sitemap, llms.txt, llms-full.txt and IndexNow.
+- Service pages show related guides automatically (matched by `service`).
+- The shared CSS/JS of the main pages is written to `public/assets/app.<hash>.css|js` (cached for a year).

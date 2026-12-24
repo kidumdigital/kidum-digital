@@ -8,7 +8,9 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..'), PUB = path.join(ROOT, 'public'), SRC = path.join(ROOT, 'src');
 const SITE = 'https://kidum.digital';
-const TPL = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
+const GUIDES = JSON.parse(fs.readFileSync(path.join(SRC, 'guides', 'guides.json'), 'utf8'));
+/* related guides on service pages: injected as data, rendered by the app */
+const TPL = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8').replace('</head>', `<script>window.KD_GUIDES=${JSON.stringify(GUIDES.map(g => ({ u: g.slug, s: g.service, t: g.title, d: g.desc }))).replace(/</g, '\\u003c')};</script>\n</head>`);
 const META = JSON.parse(fs.readFileSync(path.join(SRC, 'seo.json'), 'utf8'));
 const TODAY = new Date().toISOString().slice(0, 10);
 const SL = { ads: 'paid-advertising', web: 'website-building', crm: 'crm-automation', ai: 'ai-agents', seo: 'seo', soc: 'social-media' };
@@ -44,7 +46,7 @@ const ORG = {
   name: 'Kidum Digital', alternateName: ['קידום דיגיטל', 'Kidum Digital - סוכנות שיווק דיגיטלי'],
   url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png', width: 512, height: 512 }, image: SITE + '/og.png',
   description: 'סוכנות שיווק דיגיטלי מישראל, פעילה מאז 2017: קידום ממומן, בניית אתרים, CRM ואוטומציות, סוכני AI, קידום אורגני (SEO ו-GEO) וניהול סושיאל.',
-  foundingDate: '2017', founder: { '@type': 'Person', name: 'ברק לוי', alternateName: 'Barak Levi', jobTitle: 'מייסד ומנכ״ל' },
+  foundingDate: '2017', founder: { '@id': SITE + '/about#barak' },
   telephone: '+972-77-231-3548', areaServed: { '@type': 'Country', name: 'Israel' }, address: { '@type': 'PostalAddress', addressCountry: 'IL' },
   contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: '+972-77-231-3548', availableLanguage: ['he', 'en'], hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '20:00' } },
                  { '@type': 'ContactPoint', contactType: 'customer support', telephone: '+972-50-909-2293', url: 'https://wa.me/972509092293', availableLanguage: ['he'] }],
@@ -55,6 +57,8 @@ const ORG = {
     .map(([n, s]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n, url: SITE + '/services/' + s, '@id': SITE + '/services/' + s + '#service' } })) },
   knowsAbout: ['שיווק דיגיטלי', 'קידום ממומן', 'Google Ads', 'Meta Ads', 'TikTok Ads', 'בניית אתרים', 'WordPress', 'CRM', 'אוטומציה עסקית', 'בוט וואטסאפ', 'סוכני AI', 'SEO', 'GEO', 'ניהול רשתות חברתיות']
 };
+const PERSON = { '@type': 'Person', '@id': SITE + '/about#barak', name: 'ברק לוי', alternateName: 'Barak Levi', jobTitle: 'מייסד ומנכ״ל Kidum Digital', url: SITE + '/about', worksFor: { '@id': SITE + '/#org' },
+  knowsAbout: ['שיווק דיגיטלי', 'קידום ממומן', 'Google Ads', 'Meta Ads', 'CRM', 'אוטומציה עסקית', 'סוכני AI', 'SEO', 'GEO'] };
 const WEBSITE = { '@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Kidum Digital', alternateName: 'קידום דיגיטל', inLanguage: 'he-IL', publisher: { '@id': SITE + '/#org' } };
 const crumbs = list => ({ '@type': 'BreadcrumbList', itemListElement: list.map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) });
 const faqLd = (url, qa) => qa.length ? { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: txt(q), acceptedAnswer: { '@type': 'Answer', text: txt(a) } })) } : null;
@@ -63,7 +67,7 @@ function ldFor(route, d) {
   const url = SITE + (route === '/' ? '/' : route), [title, desc] = META[route];
   const page = { '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description: desc, inLanguage: 'he-IL', isPartOf: { '@id': SITE + '/#website' }, about: { '@id': SITE + '/#org' }, dateModified: TODAY,
     primaryImageOfPage: { '@type': 'ImageObject', url: ogFor(route) } };
-  const g = [ORG, WEBSITE, page];
+  const g = [ORG, WEBSITE, page, PERSON];
   if (route === '/') { page['@type'] = ['WebPage', 'CollectionPage']; g.push(faqLd(url, d.homeFaq)); }
   else if (route.startsWith('/services/')) {
     const s = d.svc;
@@ -148,20 +152,38 @@ function compose(route, d) {
   }
   await br.close(); srv.close();
 
-  for (const route of ROUTES) {
+  /* the big shared <style> and app <script> go to hashed, long-cached files: every page after the first loads ~3x lighter */
+  const crypto = require('crypto'), ASSETS = path.join(PUB, 'assets');
+  const pages = ROUTES.map(route => [route, compose(route, out[route])]);
+  const pick = (h, re) => { let best = null; for (const m of h.matchAll(re)) if (!best || m[1].length > best[1].length) best = m; return best; };
+  const RE_CSS = /<style>([\s\S]*?)<\/style>/g, RE_JS = /<script>([\s\S]*?)<\/script>/g;
+  const css0 = pick(pages[0][1], RE_CSS)[1], js0 = pick(pages[0][1], RE_JS)[1];
+  for (const [r, h] of pages) if (pick(h, RE_CSS)[1] !== css0 || pick(h, RE_JS)[1] !== js0) throw new Error('shared css/js differs on ' + r);
+  const hash = s => crypto.createHash('sha1').update(s).digest('hex').slice(0, 10);
+  const cssF = `/assets/app.${hash(css0)}.css`, jsF = `/assets/app.${hash(js0)}.js`;
+  fs.rmSync(ASSETS, { recursive: true, force: true }); fs.mkdirSync(ASSETS, { recursive: true });
+  fs.writeFileSync(path.join(PUB, cssF), css0); fs.writeFileSync(path.join(PUB, jsF), js0);
+  for (const [route, h0] of pages) {
+    const h = h0.replace('<style>' + css0 + '</style>', () => `<link rel="stylesheet" href="${cssF}">`).replace('<script>' + js0 + '</script>', () => `<script src="${jsF}"></script>`);
     const f = route === '/' ? 'index.html' : route.slice(1) + '.html';
     fs.mkdirSync(path.dirname(path.join(PUB, f)), { recursive: true });
-    fs.writeFileSync(path.join(PUB, f), compose(route, out[route]));
+    fs.writeFileSync(path.join(PUB, f), h);
   }
+  console.log('shared assets', cssF, (css0.length / 1024 | 0) + 'KB', jsF, (js0.length / 1024 | 0) + 'KB');
+  const G = require('./guides.cjs')();
+  console.log('built guides', G.guides.length);
   const idx = ROUTES.filter(r => !NOINDEX.has(r));
+  const extra = [[G.index.route, TODAY, '0.8'], ...G.guides.map(g => [g.route, g.updated, '0.7'])];
   const pri = r => r === '/' ? '1.0' : r.startsWith('/services/') ? '0.9' : r === '/about' ? '0.7' : '0.3';
   fs.writeFileSync(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    idx.map(r => `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc><lastmod>${TODAY}</lastmod><priority>${pri(r)}</priority></url>`).join('\n') + '\n</urlset>\n');
-  fs.writeFileSync(path.join(ROOT, 'api', '_urls.js'), '// generated by scripts/build.cjs\nexport default ' + JSON.stringify(idx.map(r => SITE + (r === '/' ? '/' : r)), null, 1) + ';\n');
+    [...idx.map(r => [r, TODAY, pri(r)]), ...extra].map(([r, d, p]) => `  <url><loc>${SITE}${r === '/' ? '/' : r}</loc><lastmod>${d}</lastmod><priority>${p}</priority></url>`).join('\n') + '\n</urlset>\n');
+  fs.writeFileSync(path.join(ROOT, 'api', '_urls.js'), '// generated by scripts/build.cjs\nexport default ' + JSON.stringify([...idx, ...extra.map(x => x[0])].map(r => SITE + (r === '/' ? '/' : r)), null, 1) + ';\n');
   const llmsBase = fs.readFileSync(path.join(SRC, 'llms.md'), 'utf8').trim();
   const faqAll = [['כללי', out['/'].homeFaq], ...Object.values(SL).map(sl => [META['/services/' + sl][0].split(' | ')[0], out['/services/' + sl].faq])];
-  fs.writeFileSync(path.join(PUB, 'llms.txt'), llmsBase + '\n\n## שאלות נפוצות\n' + faqAll.map(([h, qa]) => qa.length ? `\n### ${h}\n` + qa.map(([q, a2]) => `- **${txt(q)}** ${txt(a2)}`).join('\n') : '').join('\n') + `\n\n_עודכן: ${TODAY}_\n`);
+  const guidesMd = `\n\n## מדריכים\n- [כל המדריכים](${G.index.url})\n` + G.guides.map(g => `- [${g.title}](${g.url}): ${g.desc}`).join('\n');
+  fs.writeFileSync(path.join(PUB, 'llms.txt'), llmsBase + guidesMd + '\n\n## שאלות נפוצות\n' + faqAll.map(([h, qa]) => qa.length ? `\n### ${h}\n` + qa.map(([q, a2]) => `- **${txt(q)}** ${txt(a2)}`).join('\n') : '').join('\n') + `\n\n_עודכן: ${TODAY}_\n`);
   fs.writeFileSync(path.join(PUB, 'llms-full.txt'), `# Kidum Digital (קידום דיגיטל) - תוכן האתר המלא\n\n> ${META['/'][1]}\n\nאתר: ${SITE}/ · טלפון: 077-2313548 · וואטסאפ: 050-909-2293 · שעות: א׳–ה׳ 08:00–20:00\n\n` +
-    llm.filter(([r]) => !LEGAL.includes(r.slice(1))).map(([r, t, x]) => `---\n\n## ${t.split(' | ')[0]}\nURL: ${SITE}${r === '/' ? '/' : r}\n\n${x.replace(/\n{3,}/g, '\n\n').trim()}\n`).join('\n'));
+    llm.filter(([r]) => !LEGAL.includes(r.slice(1))).map(([r, t, x]) => `---\n\n## ${t.split(' | ')[0]}\nURL: ${SITE}${r === '/' ? '/' : r}\n\n${x.replace(/\n{3,}/g, '\n\n').trim()}\n`).join('\n') +
+    G.guides.map(g => `---\n\n## מדריך: ${g.title}\nURL: ${g.url}\nעודכן: ${g.updated}\n\n${g.text.replace(/\n{3,}/g, '\n\n').trim()}\n`).join('\n'));
   console.log('syntax ok · built', ROUTES.length, 'pages');
 })().catch(e => { console.error(e); process.exit(1); });

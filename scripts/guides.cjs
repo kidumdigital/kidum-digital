@@ -1,0 +1,152 @@
+/* Builds the guides hub (/guides and /guides/<slug>) from src/guides/.
+   Light standalone pages (no SPA): fast, full HTML, Article + FAQ + Breadcrumb schema.
+   Called from build.cjs; returns the list of guides for sitemap / llms / IndexNow. */
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), PUB = path.join(ROOT, 'public'), DIR = path.join(ROOT, 'src', 'guides');
+const SITE = 'https://kidum.digital';
+const SVC = { 'paid-advertising': 'קידום ממומן', 'website-building': 'בניית אתרים', 'crm-automation': 'CRM ואוטומציות', 'ai-agents': 'סוכני AI', 'seo': 'קידום אורגני SEO ו-GEO', 'social-media': 'סושיאל ותוכן' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const txt = h => String(h).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const heDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const BOLT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 14h7l-1.5 8.5L20 9.5h-7z"/></svg>';
+const AUTHOR = { '@type': 'Person', '@id': SITE + '/about#barak', name: 'ברק לוי', alternateName: 'Barak Levi', jobTitle: 'מייסד ומנכ״ל Kidum Digital', url: SITE + '/about', worksFor: { '@id': SITE + '/#org' } };
+const PUBLISHER = { '@type': 'Organization', '@id': SITE + '/#org', name: 'Kidum Digital', alternateName: 'קידום דיגיטל', url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png', width: 512, height: 512 }, sameAs: ['https://www.instagram.com/kidum.digital/'] };
+
+const CSS = `:root{--ink:#0B0F1A;--teal:#12D8C8;--deep:#00897f;--paper:#F4F7F8;--mute:#525c69;--line:#e6eaee}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.75 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:var(--deep)}a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.skip{position:fixed;top:-60px;right:16px;z-index:9;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px}.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:5;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px 20px}
+.logo{display:inline-flex;align-items:center;gap:6px;font:700 22px Poppins,Heebo,sans-serif;color:var(--ink);text-decoration:none;direction:ltr}
+.logo svg{width:16px;height:16px;fill:var(--teal)}.logo b{color:var(--deep);font-weight:600}
+nav{display:flex;gap:18px;margin-inline-start:auto;font-size:16px}nav a{color:var(--ink);text-decoration:none;opacity:.85}nav a:hover,nav a[aria-current]{opacity:1;color:var(--deep)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;white-space:nowrap;border-radius:999px;background:var(--teal);color:var(--ink);font-weight:700;text-decoration:none;font-size:16px}
+.cta svg{width:14px;height:14px;fill:currentColor}.cta:hover{background:#0fc4b5;color:var(--ink)}
+@media(max-width:760px){nav .hide-m{display:none}.bar{gap:12px}.cta{padding:0 16px}}
+main{max-width:760px;margin:0 auto;padding:34px 20px 60px}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:var(--mute)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.12;margin:14px 0 14px;font-weight:800}
+h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:46px 0 12px;font-weight:800}
+h3{font-size:21px;margin:28px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:15px;margin-bottom:24px}
+.tldr{background:var(--paper);border-radius:20px;padding:20px 24px;margin:22px 0 10px;border-inline-start:5px solid var(--teal)}
+.tldr strong{display:block;margin-bottom:6px}.tldr ul{margin:0;padding-inline-start:20px}
+li{margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;font-size:19px}details p{margin:10px 0 0;color:#2b3340}
+.box{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:24px;padding:28px}
+.box h2{margin:0 0 8px;color:#fff}.box p{color:#c7cfda;margin:0 0 18px}
+.box .row{display:flex;flex-wrap:wrap;gap:12px}.box .ghost{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #ffffff44;color:#fff;text-decoration:none}
+.author{display:flex;gap:16px;align-items:center;margin-top:36px;padding:20px;border:1px solid var(--line);border-radius:20px}
+.author .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center}.author .av svg{width:22px;fill:var(--teal)}
+.author p{margin:0;font-size:16px;color:var(--mute)}.author b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.card{display:block;padding:22px;border-radius:20px;background:var(--paper);color:var(--ink);text-decoration:none;transition:transform .2s}
+.card:hover{transform:translateY(-3px);color:var(--ink)}.card small{color:var(--deep);font-weight:700;font-size:14px}.card h3{margin:6px 0 8px;font-size:20px;line-height:1.3}.card p{margin:0;color:var(--mute);font-size:16px;line-height:1.6}
+.wide{max-width:1180px}
+footer{background:var(--ink);color:#c7cfda;padding:36px 20px;font-size:15px}
+footer .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between}footer a{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.ck{position:fixed;inset-inline:16px;bottom:16px;z-index:8;max-width:560px;margin-inline-start:auto;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 20px 50px -20px #0B0F1A88,0 0 0 1px var(--line);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.ck span{flex:1 1 220px}.ck button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer}.ck button+button{background:var(--paper);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}`;
+
+function shell({ title, desc, url, og, ld, body, active }) {
+  return `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="he" href="${url}"><link rel="alternate" hreflang="x-default" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="מדריכים | Kidum Digital" href="${SITE}/guides/feed.xml">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<meta property="og:type" content="${active === 'article' ? 'article' : 'website'}"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="Kidum Digital">
+<meta property="og:title" content="${esc(title.split(' | ')[0])}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
+<meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title.split(' | ')[0])}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${og}">
+<meta name="author" content="ברק לוי, Kidum Digital">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>${CSS}</style>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header><div class="bar">
+<a class="logo" href="/" aria-label="Kidum Digital, לעמוד הבית">Kidum${BOLT}<b>Digital</b></a>
+<nav aria-label="ראשי"><a class="hide-m" href="/#services">שירותים</a><a href="/guides"${active ? ' aria-current="page"' : ''}>מדריכים</a><a class="hide-m" href="/about">מי אנחנו</a></nav>
+<a class="cta" href="/#contact">${BOLT}בואו נדבר</a>
+</div></header>
+<main id="main">
+${body}
+</main>
+<footer><div class="in">
+<span>© 2017–${new Date().getFullYear()} Kidum Digital · סוכנות שיווק דיגיטלי · <a href="tel:+972772313548">077-2313548</a> · <a href="https://wa.me/972509092293" rel="noopener">וואטסאפ</a></span>
+<ul><li><a href="/services/paid-advertising">קידום ממומן</a></li><li><a href="/services/website-building">בניית אתרים</a></li><li><a href="/services/crm-automation">CRM</a></li><li><a href="/services/ai-agents">סוכני AI</a></li><li><a href="/services/seo">SEO ו-GEO</a></li><li><a href="/privacy">פרטיות</a></li><li><a href="/cookies">עוגיות</a></li><li><a href="/a11y-statement">הצהרת נגישות</a></li></ul>
+</div></footer>
+<div class="ck" id="ck" role="region" aria-label="הודעת עוגיות" hidden><span>אנחנו משתמשים בעוגיות כדי לשפר את האתר ולמדוד קמפיינים. <a href="/cookies">פרטים</a></span><button type="button" data-v="all">אישור</button><button type="button" data-v="necessary">רק הכרחיות</button></div>
+<script>(function(){var c=document.getElementById('ck'),v=null;try{v=localStorage.getItem('kd_ck')}catch(e){}if(!v)c.hidden=false;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;try{localStorage.setItem('kd_ck',b.dataset.v)}catch(e){}c.remove();dispatchEvent(new CustomEvent('kd:consent',{detail:b.dataset.v}))})})();</script>
+<script src="/track.js" defer></script>
+</body>
+</html>
+`;
+}
+
+const card = g => `<a class="card" href="/guides/${g.slug}"><small>${esc(SVC[g.service])}</small><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></a>`;
+const ogOf = g => SITE + (fs.existsSync(path.join(PUB, 'og', g.service + '.jpg')) ? `/og/${g.service}.jpg` : '/og.png');
+
+module.exports = function buildGuides() {
+  const list = JSON.parse(fs.readFileSync(path.join(DIR, 'guides.json'), 'utf8'));
+  fs.mkdirSync(path.join(PUB, 'guides'), { recursive: true });
+  const out = [];
+  for (const g of list) {
+    const html = fs.readFileSync(path.join(DIR, g.slug + '.html'), 'utf8').trim();
+    const upd = g.updated || g.date, url = `${SITE}/guides/${g.slug}`, words = txt(html).split(' ').length, mins = Math.max(3, Math.round(words / 200));
+    const related = list.filter(x => x.slug !== g.slug).sort((a, b) => (b.service === g.service) - (a.service === g.service)).slice(0, 3);
+    const body = `<nav class="crumb" aria-label="פירורי לחם"><a href="/">ראשי</a> / <a href="/guides">מדריכים</a> / <span aria-current="page">${esc(g.title)}</span></nav>
+<article>
+<h1>${esc(g.title)}</h1>
+<div class="meta"><span>מאת <a href="/about">ברק לוי</a>, Kidum Digital</span><span>עודכן: <time datetime="${upd}">${heDate(upd)}</time></span><span>${mins} דקות קריאה</span></div>
+<div class="tldr"><strong>בקצרה</strong><ul>${g.tldr.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+${html}
+<h2>שאלות נפוצות</h2>
+${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</article>
+<aside class="box" aria-label="שיחת ייעוץ"><h2>רוצים שנעשה את זה בשבילכם?</h2><p>שיחת ייעוץ חינם של 20 דקות: נבין את העסק, נבדוק מה המצב היום, ונגיד בכנות מה כדאי לעשות קודם.</p>
+<div class="row"><a class="cta" href="/#contact">${BOLT}לשיחת ייעוץ חינם</a><a class="ghost" href="/services/${g.service}">על שירות ${esc(SVC[g.service])}</a></div></aside>
+<div class="author"><div class="av">${BOLT}</div><p><b>ברק לוי</b>, מייסד ומנכ״ל Kidum Digital. מנהל קמפיינים, אתרים ומערכות CRM לעסקים בישראל מאז 2017. <a href="/about">עוד עלינו</a></p></div>
+<h2>מדריכים נוספים</h2>
+<div class="cards">${related.map(card).join('')}</div>`;
+    const ld = [
+      { '@type': 'Article', '@id': url + '#article', headline: g.title, description: g.desc, inLanguage: 'he-IL', url, mainEntityOfPage: url, image: ogOf(g), datePublished: g.date, dateModified: upd, wordCount: words,
+        author: AUTHOR, publisher: PUBLISHER, about: { '@id': `${SITE}/services/${g.service}#service` }, isPartOf: { '@id': SITE + '/guides#collection' } },
+      { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'BreadcrumbList', itemListElement: [['ראשי', '/'], ['מדריכים', '/guides'], [g.title, '/guides/' + g.slug]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
+      AUTHOR
+    ];
+    fs.writeFileSync(path.join(PUB, 'guides', g.slug + '.html'), shell({ title: g.seo, desc: g.desc, url, og: ogOf(g), ld, body, active: 'article' }));
+    out.push({ route: '/guides/' + g.slug, url, title: g.title, desc: g.desc, date: g.date, updated: upd, text: `${g.tldr.join('\n')}\n\n${txt(html.replace(/<\/(p|li|h2|h3)>/g, '\n'))}\n\n${g.faq.map(([q, a]) => q + ' ' + a).join('\n')}`, faq: g.faq });
+  }
+  const iurl = SITE + '/guides', idesc = 'מדריכים מעשיים בעברית על קמפיינים ממומנים, בניית אתרים, CRM, בוטים של AI וקידום אורגני ב-Google וב-ChatGPT, מהצוות של Kidum Digital.';
+  fs.writeFileSync(path.join(PUB, 'guides.html'), shell({ title: 'מדריכים לשיווק דיגיטלי: קמפיינים, אתרים, CRM, AI ו-SEO | Kidum Digital', desc: idesc, url: iurl, og: SITE + '/og/home.jpg', active: 'index',
+    ld: [{ '@type': 'CollectionPage', '@id': iurl + '#collection', url: iurl, name: 'מדריכים לשיווק דיגיטלי', description: idesc, inLanguage: 'he-IL', isPartOf: { '@id': SITE + '/#website' }, publisher: PUBLISHER,
+      mainEntity: { '@type': 'ItemList', itemListElement: out.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: g.url, name: g.title })) } },
+      { '@type': 'BreadcrumbList', itemListElement: [['ראשי', '/'], ['מדריכים', '/guides']].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }],
+    body: `<div class="wide" style="margin:0 auto"><nav class="crumb" aria-label="פירורי לחם"><a href="/">ראשי</a> / <span aria-current="page">מדריכים</span></nav>
+<h1>מדריכים לשיווק דיגיטלי</h1><p style="color:var(--mute);max-width:62ch">תשובות ישירות לשאלות שבעלי עסקים שואלים אותנו כל שבוע: כמה עולה קמפיין, איך בוחרים סוכנות, מה זה CRM, ואיך מופיעים בגוגל וב-ChatGPT. בלי מילים גדולות, עם דוגמאות אמיתיות.</p>
+<div class="cards">${list.map(card).join('')}</div>
+<aside class="box" aria-label="שיחת ייעוץ"><h2>יש לכם שאלה שלא מופיעה כאן?</h2><p>שלחו לנו הודעה, ונענה בעצמנו. אם השאלה חוזרת, היא תהפוך למדריך הבא.</p><div class="row"><a class="cta" href="/#contact">${BOLT}בואו נדבר</a><a class="ghost" href="https://wa.me/972509092293" rel="noopener">וואטסאפ</a></div></aside></div>`.replace('<main', '<main')
+  }).replace('<main id="main">', '<main id="main" class="wide" style="max-width:1180px">'));
+  const rfc = d => new Date(d + 'T08:00:00Z').toUTCString();
+  fs.writeFileSync(path.join(PUB, 'guides', 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>מדריכים | Kidum Digital</title>\n<link>${iurl}</link>\n<atom:link href="${iurl}/feed.xml" rel="self" type="application/rss+xml"/>\n<description>${esc(idesc)}</description>\n<language>he-IL</language>\n` +
+    out.slice().sort((a, b) => b.date.localeCompare(a.date)).map(g => `<item><title>${esc(g.title)}</title><link>${g.url}</link><guid>${g.url}</guid><pubDate>${rfc(g.date)}</pubDate><description>${esc(g.desc)}</description></item>`).join('\n') + '\n</channel>\n</rss>\n');
+  return { index: { route: '/guides', url: iurl, title: 'מדריכים לשיווק דיגיטלי', desc: idesc }, guides: out };
+};

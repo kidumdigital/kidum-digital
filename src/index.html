@@ -10,7 +10,6 @@
 <meta property="og:title" content="Kidum Digital | מדברים רק תוצאות"><meta property="og:description" content="קמפיינים, אתרים, CRM ו-AI שמביאים לעסק שלכם לקוחות חדשים. סוכנות שיווק דיגיטלי מאז 2017.">
 <meta property="og:image" content="https://kidum.digital/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0F1A">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Kidum Digital","alternateName":"קידום דיגיטל","description":"סוכנות שיווק דיגיטלי: קמפיינים ממומנים, בניית אתרים, CRM ואוטומציות, סוכני AI, קידום אורגני וסושיאל.","url":"https://kidum.digital","email":"info@kidum.digital","telephone":"+972-77-2313548","foundingDate":"2017","areaServed":"IL","openingHours":"Su-Th 08:00-20:00"}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +73,7 @@ button{font-family:inherit}
 .spark b{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;border:2px solid var(--light);animation:ringo .5s ease-out forwards}
 @keyframes sp{0%{transform:rotate(var(--a)) translateY(0) scale(.4);opacity:1}100%{transform:rotate(var(--a)) translateY(-46px) scale(1);opacity:0}}
 @keyframes ringo{to{transform:scale(6);opacity:0}}
+.gds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),440px));justify-content:center;gap:18px;margin-top:40px}.gds a{display:grid;gap:8px;padding:26px;border-radius:24px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px var(--line),0 24px 44px -34px #0B0F1A66;transition:transform .25s,box-shadow .25s}.gds a:hover{transform:translateY(-4px);box-shadow:0 0 0 1px #12D8C866,0 30px 50px -30px #12D8C888}.gds b{font-size:1.2rem;line-height:1.35}.gds span{color:var(--mute);font-size:.98rem;line-height:1.6}.gds i{font-style:normal;color:var(--deep);font-weight:700;font-size:.95rem}
 /* cursor */
 .cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:250;pointer-events:none;border-radius:50%;opacity:0}
 .cur-dot{width:8px;height:8px;margin:-4px;background:var(--light);box-shadow:0 0 10px #12D8C8}
@@ -1469,6 +1469,7 @@ html{overflow-x:clip}
     <li><a href="#" data-to="work">פרויקטים</a></li>
     <li><a href="#" data-to="method">השיטה</a></li>
     <li><a href="/about">מי אנחנו</a></li>
+    <li><a href="/guides">מדריכים</a></li>
     <li><a href="#" data-to="faq">שאלות ותשובות</a></li>
   </ul>
   <a class="btn cta navcta" href="#" data-to="contact"><svg aria-hidden="true"><use href="#b"/></svg>בואו נדבר</a>
@@ -1633,7 +1634,7 @@ html{overflow-x:clip}
       <p class="fabout">סוכנות שיווק דיגיטלי מאז 2017. קמפיינים, אתרים, CRM ו-AI שמביאים לעסק שלכם לקוחות חדשים.</p>
       <div class="social" id="social"></div></div>
     <div><h4>שירותים</h4><ul id="fSvc"></ul></div>
-    <div><h4>החברה</h4><ul><li><a href="/about">מי אנחנו</a></li><li><a href="#" data-to="work">פרויקטים</a></li><li><a href="#" data-to="results">תוצאות</a></li><li><a href="#" data-to="faq">שאלות ותשובות</a></li><li><a href="/terms">תנאי שימוש</a></li><li><a href="/privacy">מדיניות פרטיות</a></li><li><a href="/a11y-statement">הצהרת נגישות</a></li><li><a href="/cookies">מדיניות עוגיות</a></li></ul></div>
+    <div><h4>החברה</h4><ul><li><a href="/about">מי אנחנו</a></li><li><a href="/guides">מדריכים</a></li><li><a href="#" data-to="work">פרויקטים</a></li><li><a href="#" data-to="results">תוצאות</a></li><li><a href="#" data-to="faq">שאלות ותשובות</a></li><li><a href="/terms">תנאי שימוש</a></li><li><a href="/privacy">מדיניות פרטיות</a></li><li><a href="/a11y-statement">הצהרת נגישות</a></li><li><a href="/cookies">מדיניות עוגיות</a></li></ul></div>
     <div><h4>מדברים</h4><ul class="fct"><li><a href="#" class="wapill" id="waFoot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="waIcon3"/></svg>וואטסאפ</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><a href="mailto:info@kidum.digital">info@kidum.digital</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><a href="tel:0772313548">077-2313548</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg><span>א׳–ה׳, ⁦08:00–20:00⁩</span></li></ul></div>
   </div>
   <div class="fbar"><span>© ⁦2017–2026⁩ Kidum Digital. כל הזכויות שמורות.</span><span dir="ltr" lang="en">Designed &amp; built by Kidum Digital ⚡</span></div>
@@ -1755,7 +1756,7 @@ $('belt').innerHTML=dup(rowA);$('belt2').innerHTML=dup(rowB);
 (()=>{const A=$('belt'),B=$('belt2');A.classList.add('hold');B.classList.add('hold');A.dataset.k=6;B.dataset.k=5;
  const iv=setInterval(()=>{const u=$('under');if(u&&+getComputedStyle(u).opacity>.02){clearInterval(iv);A.classList.remove('hold');B.classList.remove('hold')}},150)})();
 $('mega').innerHTML=SVC.map(s=>`<div><h4><a href="/services/${SL[s.k]}"><span class="mi">${svgI(s.k)}</span>${s.t}</a></h4><ul>${s.subs.map((x,i)=>`<li><a href="/services/${SL[s.k]}/${i}">${x[0]}</a></li>`).join('')}</ul></div>`).join('');
-$('mbody').innerHTML=`<div class="macc"><button type="button" aria-expanded="false">שירותים</button><div class="msub">${SVC.map(s=>`<a class="all" href="/services/${SL[s.k]}">${s.t}</a>`).join('')}</div></div>`+[["results","תוצאות"],["work","פרויקטים"],["method","השיטה"],["about","מי אנחנו"],["voices","לקוחות מספרים"],["faq","שאלות ותשובות"],["contact","צור קשר"]].map(x=>x[0]==='about'?`<a class="mlink" href="/about">${x[1]}</a>`:`<a class="mlink" href="#" data-to="${x[0]}">${x[1]}</a>`).join('');
+$('mbody').innerHTML=`<div class="macc"><button type="button" aria-expanded="false">שירותים</button><div class="msub">${SVC.map(s=>`<a class="all" href="/services/${SL[s.k]}">${s.t}</a>`).join('')}</div></div>`+[["results","תוצאות"],["work","פרויקטים"],["method","השיטה"],["about","מי אנחנו"],["guides","מדריכים"],["voices","לקוחות מספרים"],["faq","שאלות ותשובות"],["contact","צור קשר"]].map(x=>x[0]==='about'||x[0]==='guides'?`<a class="mlink" href="/${x[0]}">${x[1]}</a>`:`<a class="mlink" href="#" data-to="${x[0]}">${x[1]}</a>`).join('');
 document.querySelectorAll('.macc>button').forEach(b=>b.onclick=()=>{const on=b.parentElement.classList.toggle('open');b.setAttribute('aria-expanded',String(on))});
 
 $('fSvc').innerHTML=['ads','web','soc','seo','ai','crm'].map(k=>BY[k]).map(s=>`<li><a href="/services/${SL[s.k]}">${s.t}</a></li>`).join('');
@@ -1951,7 +1952,8 @@ function page(k,sub){const s=BY[k],X=(window.SVCX||{})[k]||{h:'',p:[],fit:[],how
  ${X.res?`<section class="band" style="padding-bottom:40px"><div class="wrap"><div class="head rv"><span class="kick">${BOLT}לא מבטיחים. מראים</span><h2 class="dot">תוצאות מהשטח</h2></div><div class="sres">${X.res.map(j=>{const r=RS[j];return `<div class="rv"><img src="/res/${r[0]}.webp" alt="צילום מסך: ${r[2]}" loading="lazy"><b>${r[2]}</b><span>${r[3]} · ${r[5]}</span></div>`}).join('')}</div></div></section>`:''}
  <section class="band" style="padding-top:90px"><div class="wrap"><div class="head rv"><span class="kick">${BOLT}מה תקבלו</span><h2 class="dot">${s.s}</h2></div><div class="gets">${s.gets.map((g,i)=>`<div class="rv" style="--d:${i*.06}s"><b>${g[0]}</b><p>${g[1]}</p></div>`).join('')}</div></div></section>
  <section class="band alt" id="subs" style="background:#fff"><div class="wrap"><div class="head rv"><span class="kick">${BOLT}השירותים בתחום</span><h2 class="dot">בוחרים מה שמתאים לעסק</h2></div><div class="subs">${s.subs.map((x,i)=>`<article class="rv${i===sub?' hl':''}" id="sub-${i}" style="--d:${(i%2)*.06}s"><h3>${subIc(x[0])}${x[0]}</h3><p>${x[1]}</p></article>`).join('')}</div></div></section>
- <section class="band"><div class="wrap"><div class="head rv"><span class="kick">${BOLT}שאלות נפוצות</span><h2 class="dot">לפני שמתחילים</h2></div><div class="faqs rv">${s.faq.concat(X.faq).map(f=>`<details><summary>${f[0]}</summary><div class="ans"><p>${f[1]}</p></div></details>`).join('')}</div></div></section>`;splitHeads()}
+ <section class="band"><div class="wrap"><div class="head rv"><span class="kick">${BOLT}שאלות נפוצות</span><h2 class="dot">לפני שמתחילים</h2></div><div class="faqs rv">${s.faq.concat(X.faq).map(f=>`<details><summary>${f[0]}</summary><div class="ans"><p>${f[1]}</p></div></details>`).join('')}</div></div></section>
+ ${(G=>G.length?`<section class="band alt"><div class="wrap"><div class="head rv"><span class="kick">${BOLT}מדריכים בנושא</span><h2 class="dot">רוצים להבין לעומק?</h2></div><div class="gds">${G.map(g=>`<a href="/guides/${g.u}"><b>${g.t}</b><span>${g.d}</span><i>לקריאת המדריך ←</i></a>`).join('')}</div></div></section>`:'')((window.KD_GUIDES||[]).filter(g=>g.s===SL[k]))}`;splitHeads()}
 function legal(k){const L=LEGAL[k];$('sp').innerHTML=`<section class="legal"><div class="wrap"><div class="crumb"><a href="/" data-go="home">ראשי</a> / ${L[0]}</div><h1 class="dot">${L[0]}</h1>${L[1].map(x=>`<h2>${x[0]}</h2><div class="lp">${/^</.test(x[1])?x[1]:`<p>${x[1]}</p>`}</div>`).join('')}</div></section>`}
 function notFound(){document.body.classList.add('nf');
  $('sp').innerHTML=`<section class="nfp"><div class="pattern" aria-hidden="true"></div><div class="nfstorm" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i style="--x:${8+i*10.5}%;--d:${(i*.37)%2.4}s;--s:${.6+(i%3)*.25}"><svg viewBox="0 0 24 24"><use href="#b"/></svg></i>`).join('')}</div>
@@ -2026,7 +2028,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-to],[data-
  if(a.dataset.go==='home'||(inPage&&!['contact','subs'].includes(to)&&!/^sub-/.test(to))){if(curPath()!=='/'||location.hash){history.pushState(null,'','/'+location.search);transition(route)}if(to==='home'){smoothTo(0);return}setTimeout(()=>goTo(to),400);return}goTo(to)});
 /* internal links: navigate without reload */
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/"]');if(!a||a.target||a.hasAttribute('download'))return;
- const u=new URL(a.href,location.href);if(u.origin!==location.origin||/\.[a-z0-9]{2,4}$/i.test(u.pathname)||u.pathname.startsWith('/api/'))return;
+ const u=new URL(a.href,location.href);if(u.origin!==location.origin||/\.[a-z0-9]{2,4}$/i.test(u.pathname)||u.pathname.startsWith('/api/')||/^\/guides(\/|$)/.test(u.pathname))return;
  e.preventDefault();closeMenus();const to=(u.pathname.replace(/\/+$/,'')||'/');
  if(to===curPath()&&!u.hash){if(to==='/')smoothTo(0);else jumpTop();return}
  history.pushState(null,'',to+u.search+u.hash);transition(route);setTimeout(docTitle,450);if(u.hash&&to==='/')setTimeout(()=>goTo(u.hash.slice(1)),700)});

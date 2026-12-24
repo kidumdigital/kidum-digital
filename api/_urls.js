@@ -11,5 +11,12 @@ export default [
  "https://kidum.digital/privacy",
  "https://kidum.digital/terms",
  "https://kidum.digital/cookies",
- "https://kidum.digital/a11y-statement"
+ "https://kidum.digital/a11y-statement",
+ "https://kidum.digital/guides",
+ "https://kidum.digital/guides/ad-budget",
+ "https://kidum.digital/guides/choose-agency",
+ "https://kidum.digital/guides/what-is-crm",
+ "https://kidum.digital/guides/whatsapp-ai-bot",
+ "https://kidum.digital/guides/geo-ai-search",
+ "https://kidum.digital/guides/website-that-sells"
 ];
