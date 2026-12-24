@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>מדריכים | Kidum Digital</title>
+<link>https://kidum.digital/guides</link>
+<atom:link href="https://kidum.digital/guides/feed.xml" rel="self" type="application/rss+xml"/>
+<description>מדריכים מעשיים בעברית על קמפיינים ממומנים, בניית אתרים, CRM, בוטים של AI וקידום אורגני ב-Google וב-ChatGPT, מהצוות של Kidum Digital.</description>
+<language>he-IL</language>
+<item><title>כמה עולה קמפיין בפייסבוק ובגוגל, ואיך מחשבים תקציב</title><link>https://kidum.digital/guides/ad-budget</link><guid>https://kidum.digital/guides/ad-budget</guid><pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate><description>איך מחשבים תקציב לקמפיין ממומן מהיעד העסקי אחורה, מה משפיע על המחיר לליד, גוגל או פייסבוק, ודוגמאות אמיתיות מחשבונות פרסום.</description></item>
+<item><title>איך לבחור סוכנות שיווק דיגיטלי: 12 שאלות לפני שחותמים</title><link>https://kidum.digital/guides/choose-agency</link><guid>https://kidum.digital/guides/choose-agency</guid><pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate><description>12 שאלות שכדאי לשאול כל סוכנות שיווק דיגיטלי בפגישה הראשונה, נורות אדומות, והאם עדיף גוף אחד או כמה ספקים.</description></item>
+<item><title>מה זה CRM, ואיך הוא מונע מלידים ללכת לאיבוד</title><link>https://kidum.digital/guides/what-is-crm</link><guid>https://kidum.digital/guides/what-is-crm</guid><pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate><description>הסבר פשוט מה זו מערכת CRM, הסימנים שהעסק צריך אחת, מה היא עושה בפועל, מערכת מדף או בהתאמה, ואיך מתחילים בלי להסתבך.</description></item>
+<item><title>בוט וואטסאפ עם AI לעסק: מה הוא יודע לעשות, ומה לא</title><link>https://kidum.digital/guides/whatsapp-ai-bot</link><guid>https://kidum.digital/guides/whatsapp-ai-bot</guid><pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate><description>מה זה סוכן AI לוואטסאפ, מה הוא עושה טוב (מענה 24/7, סינון, קביעת תורים), מה הוא לא צריך לעשות, ואיך בונים סוכן שעובד בעברית.</description></item>
+<item><title>GEO: איך להופיע בתשובות של ChatGPT, Gemini ו-Perplexity</title><link>https://kidum.digital/guides/geo-ai-search</link><guid>https://kidum.digital/guides/geo-ai-search</guid><pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate><description>מה זה GEO ובמה הוא שונה מ-SEO, איך מנועי AI בוחרים את מי לצטט, ורשימת עבודה טכנית, תוכנית תוכן וצעדים מחוץ לאתר.</description></item>
+<item><title>אתר שמוכר: 10 דברים שחייבים להיות באתר עסקי</title><link>https://kidum.digital/guides/website-that-sells</link><guid>https://kidum.digital/guides/website-that-sells</guid><pubDate>Thu, 24 Dec 2026 08:00:00 GMT</pubDate><description>צ׳קליסט לאתר עסקי שמביא פניות: מסר ברור, כפתור אחד, וואטסאפ, טופס קצר, הוכחות, מהירות, נייד, עמוד לכל שירות, מדידה ונגישות.</description></item>
+</channel>
+</rss>

@@ -1,519 +1,528 @@
 {
- "$schema": "https://openapi.vercel.sh/vercel.json",
- "framework": null,
- "buildCommand": "",
- "outputDirectory": "public",
- "redirects": [
-  {
-   "source": "/seo",
-   "destination": "/services/seo",
-   "permanent": true
-  },
-  {
-   "source": "/about-us",
-   "destination": "/about",
-   "permanent": true
-  },
-  {
-   "source": "/terms-of-use",
-   "destination": "/terms",
-   "permanent": true
-  },
-  {
-   "source": "/accessibility-statement",
-   "destination": "/a11y-statement",
-   "permanent": true
-  },
-  {
-   "source": "/accessibility",
-   "destination": "/a11y-statement",
-   "permanent": true
-  },
-  {
-   "source": "/index.html",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/services",
-   "destination": "/#services",
-   "permanent": false
-  },
-  {
-   "source": "/social-media",
-   "destination": "/services/social-media",
-   "permanent": true
-  },
-  {
-   "source": "/ai-agents",
-   "destination": "/services/ai-agents",
-   "permanent": true
-  },
-  {
-   "source": "/crm-automation",
-   "destination": "/services/crm-automation",
-   "permanent": true
-  },
-  {
-   "source": "/website-building",
-   "destination": "/services/website-building",
-   "permanent": true
-  },
-  {
-   "source": "/paid-advertising",
-   "destination": "/services/paid-advertising",
-   "permanent": true
-  },
-  {
-   "source": "/contact",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/contact/",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/recommendations",
-   "destination": "/#voices",
-   "permanent": true
-  },
-  {
-   "source": "/recommendations/",
-   "destination": "/#voices",
-   "permanent": true
-  },
-  {
-   "source": "/web-building",
-   "destination": "/services/website-building",
-   "permanent": true
-  },
-  {
-   "source": "/web-building/",
-   "destination": "/services/website-building",
-   "permanent": true
-  },
-  {
-   "source": "/landing-page",
-   "destination": "/services/website-building",
-   "permanent": true
-  },
-  {
-   "source": "/landing-page/",
-   "destination": "/services/website-building",
-   "permanent": true
-  },
-  {
-   "source": "/privacy-policy",
-   "destination": "/privacy",
-   "permanent": true
-  },
-  {
-   "source": "/privacy-policy/",
-   "destination": "/privacy",
-   "permanent": true
-  },
-  {
-   "source": "/remarketing",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/remarketing/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/hello-world",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/hello-world/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/thank-you",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/thank-you/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/calendar-thank-you",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/calendar-thank-you/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/thank-you-page-consultation",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/thank-you-page-consultation/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/שיחת-אפיון",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/שיחת-אפיון/",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F/",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/שיחת-אפיון-2",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-2",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/שיחת-אפיון-2/",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-2/",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/שיחת-אפיון-3",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-3",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/שיחת-אפיון-3/",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-3/",
-   "destination": "/#contact",
-   "permanent": true
-  },
-  {
-   "source": "/התחברות-משתמש",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%94%D7%AA%D7%97%D7%91%D7%A8%D7%95%D7%AA-%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/התחברות-משתמש/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%94%D7%AA%D7%97%D7%91%D7%A8%D7%95%D7%AA-%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/category/:p*",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/author/:p*",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/feed",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/feed/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/comments/feed/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/wp-login.php",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/wp-admin/:p*",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/xmlrpc.php",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/sitemap_index.xml",
-   "destination": "/sitemap.xml",
-   "permanent": true
-  },
-  {
-   "source": "/post-sitemap.xml",
-   "destination": "/sitemap.xml",
-   "permanent": true
-  },
-  {
-   "source": "/page-sitemap.xml",
-   "destination": "/sitemap.xml",
-   "permanent": true
-  },
-  {
-   "source": "/e-landing-page-sitemap.xml",
-   "destination": "/sitemap.xml",
-   "permanent": true
-  },
-  {
-   "source": "/category-sitemap.xml",
-   "destination": "/sitemap.xml",
-   "permanent": true
-  },
-  {
-   "source": "/author-sitemap.xml",
-   "destination": "/sitemap.xml",
-   "permanent": true
-  },
-  {
-   "source": "/wp-sitemap.xml",
-   "destination": "/sitemap.xml",
-   "permanent": true
-  },
-  {
-   "source": "/boarderline",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/boarderline/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/la-goffre",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/la-goffre/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/marie-bikinis",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/marie-bikinis/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/daizys",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/daizys/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/hopa-dogs",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/hopa-dogs/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/business-cards",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/business-cards/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/גיל-שויד",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/גיל-שויד/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%92%D7%99%D7%9C-%D7%A9%D7%95%D7%99%D7%93",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%92%D7%99%D7%9C-%D7%A9%D7%95%D7%99%D7%93/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/אייל-גבאי",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/אייל-גבאי/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%90%D7%99%D7%99%D7%9C-%D7%92%D7%91%D7%90%D7%99",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/%D7%90%D7%99%D7%99%D7%9C-%D7%92%D7%91%D7%90%D7%99/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/gil-shvid",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/gil-shvid/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/eyal-gabay",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/eyal-gabay/",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/wp-content/:p*",
-   "destination": "/",
-   "permanent": true
-  },
-  {
-   "source": "/wp-includes/:p*",
-   "destination": "/",
-   "permanent": true
-  }
- ],
- "crons": [
-  {
-   "path": "/api/keepalive",
-   "schedule": "17 6 * * *"
-  },
-  {
-   "path": "/api/indexnow",
-   "schedule": "23 7 * * 1"
-  }
- ],
- "headers": [
-  {
-   "source": "/(.*)",
-   "headers": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "redirects": [
     {
-     "key": "X-Content-Type-Options",
-     "value": "nosniff"
+      "source": "/seo",
+      "destination": "/services/seo",
+      "permanent": true
     },
     {
-     "key": "Referrer-Policy",
-     "value": "strict-origin-when-cross-origin"
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
     },
     {
-     "key": "X-Frame-Options",
-     "value": "SAMEORIGIN"
+      "source": "/terms-of-use",
+      "destination": "/terms",
+      "permanent": true
     },
     {
-     "key": "Permissions-Policy",
-     "value": "camera=(), microphone=(), geolocation=()"
+      "source": "/accessibility-statement",
+      "destination": "/a11y-statement",
+      "permanent": true
     },
     {
-     "key": "Strict-Transport-Security",
-     "value": "max-age=31536000; includeSubDomains"
+      "source": "/accessibility",
+      "destination": "/a11y-statement",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#services",
+      "permanent": false
+    },
+    {
+      "source": "/social-media",
+      "destination": "/services/social-media",
+      "permanent": true
+    },
+    {
+      "source": "/ai-agents",
+      "destination": "/services/ai-agents",
+      "permanent": true
+    },
+    {
+      "source": "/crm-automation",
+      "destination": "/services/crm-automation",
+      "permanent": true
+    },
+    {
+      "source": "/website-building",
+      "destination": "/services/website-building",
+      "permanent": true
+    },
+    {
+      "source": "/paid-advertising",
+      "destination": "/services/paid-advertising",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/recommendations",
+      "destination": "/#voices",
+      "permanent": true
+    },
+    {
+      "source": "/recommendations/",
+      "destination": "/#voices",
+      "permanent": true
+    },
+    {
+      "source": "/web-building",
+      "destination": "/services/website-building",
+      "permanent": true
+    },
+    {
+      "source": "/web-building/",
+      "destination": "/services/website-building",
+      "permanent": true
+    },
+    {
+      "source": "/landing-page",
+      "destination": "/services/website-building",
+      "permanent": true
+    },
+    {
+      "source": "/landing-page/",
+      "destination": "/services/website-building",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/remarketing",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/remarketing/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hello-world",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hello-world/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/calendar-thank-you",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/calendar-thank-you/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you-page-consultation",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you-page-consultation/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/שיחת-אפיון",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/שיחת-אפיון/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/שיחת-אפיון-2",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-2",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/שיחת-אפיון-2/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-2/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/שיחת-אפיון-3",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-3",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/שיחת-אפיון-3/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%A9%D7%99%D7%97%D7%AA-%D7%90%D7%A4%D7%99%D7%95%D7%9F-3/",
+      "destination": "/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/התחברות-משתמש",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%94%D7%AA%D7%97%D7%91%D7%A8%D7%95%D7%AA-%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/התחברות-משתמש/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%94%D7%AA%D7%97%D7%91%D7%A8%D7%95%D7%AA-%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/:p*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:p*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-admin/:p*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/xmlrpc.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/e-landing-page-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/category-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/author-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/boarderline",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/boarderline/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/la-goffre",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/la-goffre/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/marie-bikinis",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/marie-bikinis/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/daizys",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/daizys/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hopa-dogs",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hopa-dogs/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/business-cards",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/business-cards/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/גיל-שויד",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/גיל-שויד/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%92%D7%99%D7%9C-%D7%A9%D7%95%D7%99%D7%93",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%92%D7%99%D7%9C-%D7%A9%D7%95%D7%99%D7%93/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/אייל-גבאי",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/אייל-גבאי/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%90%D7%99%D7%99%D7%9C-%D7%92%D7%91%D7%90%D7%99",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/%D7%90%D7%99%D7%99%D7%9C-%D7%92%D7%91%D7%90%D7%99/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gil-shvid",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gil-shvid/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/eyal-gabay",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/eyal-gabay/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/:p*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-includes/:p*",
+      "destination": "/",
+      "permanent": true
     }
-   ]
-  },
-  {
-   "source": "/(.*)\\.(js|css)",
-   "headers": [
+  ],
+  "crons": [
     {
-     "key": "Cache-Control",
-     "value": "public, max-age=0, must-revalidate"
-    }
-   ]
-  },
-  {
-   "source": "/(logos|proj|ppl|res)/(.*)",
-   "headers": [
+      "path": "/api/keepalive",
+      "schedule": "17 6 * * *"
+    },
     {
-     "key": "Cache-Control",
-     "value": "public, max-age=2592000"
+      "path": "/api/indexnow",
+      "schedule": "23 7 * * 1"
     }
-   ]
-  }
- ],
- "regions": [
-  "fra1"
- ],
- "cleanUrls": true,
- "trailingSlash": false,
- "rewrites": [
-  {
-   "source": "/services/:slug/:n(\\d+)",
-   "destination": "/services/:slug"
-  }
- ]
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(logos|proj|ppl|res)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "regions": [
+    "fra1"
+  ],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/services/:slug/:n(\\d+)",
+      "destination": "/services/:slug"
+    }
+  ]
 }
