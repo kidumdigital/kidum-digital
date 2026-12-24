@@ -100,15 +100,53 @@ ${body}
 `;
 }
 
+/* .md guides: header lines (key: value, * summary, ? question / = answer), a line with ---, then a light markdown body */
+function inl(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>'); }
+function md(body) {
+  return body.trim().split(/\n\s*\n/).map(b => {
+    const L = b.split('\n').map(x => x.trim()).filter(Boolean);
+    if (L[0].startsWith('### ')) return `<h3>${inl(L[0].slice(4))}</h3>` + (L.length > 1 ? md(L.slice(1).join('\n')) : '');
+    if (L[0].startsWith('## ')) return `<h2>${inl(L[0].slice(3))}</h2>` + (L.length > 1 ? md(L.slice(1).join('\n')) : '');
+    if (L.every(x => x.startsWith('- '))) return '<ul>' + L.map(x => `<li>${inl(x.slice(2))}</li>`).join('') + '</ul>';
+    if (L.every(x => /^\d+\. /.test(x))) return '<ol>' + L.map(x => `<li>${inl(x.replace(/^\d+\. /, ''))}</li>`).join('') + '</ol>';
+    return `<p>${inl(L.join(' '))}</p>`;
+  }).join('\n');
+}
+function readMd(file) {
+  const raw = fs.readFileSync(file, 'utf8'), i = raw.indexOf('\n---\n');
+  if (i < 0) throw new Error('missing --- in ' + file);
+  const g = { slug: path.basename(file, '.md'), tldr: [], faq: [] };
+  for (const line of raw.slice(0, i).split('\n').map(x => x.trim()).filter(Boolean)) {
+    if (line.startsWith('* ')) g.tldr.push(line.slice(2));
+    else if (line.startsWith('? ')) g.faq.push([line.slice(2), '']);
+    else if (line.startsWith('= ')) g.faq[g.faq.length - 1][1] = line.slice(2);
+    else { const m = line.match(/^(\w+):\s*(.*)$/); if (!m) throw new Error('bad header line in ' + file + ': ' + line); g[m[1]] = m[2]; }
+  }
+  for (const k of ['title', 'seo', 'desc', 'service', 'date']) if (!g[k]) throw new Error(`missing ${k} in ${file}`);
+  if (!SVC[g.service]) throw new Error('unknown service in ' + file);
+  if (g.tldr.length < 3 || g.faq.length < 2 || g.faq.some(f => !f[1])) throw new Error('summary/faq incomplete in ' + file);
+  g.html = md(raw.slice(i + 5));
+  return g;
+}
+function loadAll() {
+  const list = JSON.parse(fs.readFileSync(path.join(DIR, 'guides.json'), 'utf8'));
+  for (const g of list) g.html = fs.readFileSync(path.join(DIR, g.slug + '.html'), 'utf8').trim();
+  for (const f of fs.readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) list.push(readMd(path.join(DIR, f)));
+  const seen = new Set(); for (const g of list) { if (seen.has(g.slug)) throw new Error('duplicate slug ' + g.slug); seen.add(g.slug); }
+  return list;
+}
+
 const card = g => `<a class="card" href="/guides/${g.slug}"><small>${esc(SVC[g.service])}</small><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></a>`;
 const ogOf = g => SITE + (fs.existsSync(path.join(PUB, 'og', g.service + '.jpg')) ? `/og/${g.service}.jpg` : '/og.png');
 
-module.exports = function buildGuides() {
-  const list = JSON.parse(fs.readFileSync(path.join(DIR, 'guides.json'), 'utf8'));
+module.exports = buildGuides;
+module.exports.loadAll = loadAll;
+function buildGuides() {
+  const list = loadAll();
   fs.mkdirSync(path.join(PUB, 'guides'), { recursive: true });
   const out = [];
   for (const g of list) {
-    const html = fs.readFileSync(path.join(DIR, g.slug + '.html'), 'utf8').trim();
+    const html = g.html;
     const upd = g.updated || g.date, url = `${SITE}/guides/${g.slug}`, words = txt(html).split(' ').length, mins = Math.max(3, Math.round(words / 200));
     const related = list.filter(x => x.slug !== g.slug).sort((a, b) => (b.service === g.service) - (a.service === g.service)).slice(0, 3);
     const body = `<nav class="crumb" aria-label="פירורי לחם"><a href="/">ראשי</a> / <a href="/guides">מדריכים</a> / <span aria-current="page">${esc(g.title)}</span></nav>
@@ -142,11 +180,12 @@ ${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
       { '@type': 'BreadcrumbList', itemListElement: [['ראשי', '/'], ['מדריכים', '/guides']].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }],
     body: `<div class="wide" style="margin:0 auto"><nav class="crumb" aria-label="פירורי לחם"><a href="/">ראשי</a> / <span aria-current="page">מדריכים</span></nav>
 <h1>מדריכים לשיווק דיגיטלי</h1><p style="color:var(--mute);max-width:62ch">תשובות ישירות לשאלות שבעלי עסקים שואלים אותנו כל שבוע: כמה עולה קמפיין, איך בוחרים סוכנות, מה זה CRM, ואיך מופיעים בגוגל וב-ChatGPT. בלי מילים גדולות, עם דוגמאות אמיתיות.</p>
-<div class="cards">${list.map(card).join('')}</div>
+<nav class="crumb" aria-label="נושאים" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 6px">${Object.entries(SVC).filter(([k]) => list.some(g => g.service === k)).map(([k, n]) => `<a href="#${k}">${esc(n)}</a>`).join('')}</nav>
+${Object.entries(SVC).filter(([k]) => list.some(g => g.service === k)).map(([k, n]) => `<section id="${k}"><h2>${esc(n)}</h2><div class="cards">${list.filter(g => g.service === k).map(card).join('')}</div></section>`).join('\n')}
 <aside class="box" aria-label="שיחת ייעוץ"><h2>יש לכם שאלה שלא מופיעה כאן?</h2><p>שלחו לנו הודעה, ונענה בעצמנו. אם השאלה חוזרת, היא תהפוך למדריך הבא.</p><div class="row"><a class="cta" href="/#contact">${BOLT}בואו נדבר</a><a class="ghost" href="https://wa.me/972509092293" rel="noopener">וואטסאפ</a></div></aside></div>`.replace('<main', '<main')
   }).replace('<main id="main">', '<main id="main" class="wide" style="max-width:1180px">'));
   const rfc = d => new Date(d + 'T08:00:00Z').toUTCString();
   fs.writeFileSync(path.join(PUB, 'guides', 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>מדריכים | Kidum Digital</title>\n<link>${iurl}</link>\n<atom:link href="${iurl}/feed.xml" rel="self" type="application/rss+xml"/>\n<description>${esc(idesc)}</description>\n<language>he-IL</language>\n` +
     out.slice().sort((a, b) => b.date.localeCompare(a.date)).map(g => `<item><title>${esc(g.title)}</title><link>${g.url}</link><guid>${g.url}</guid><pubDate>${rfc(g.date)}</pubDate><description>${esc(g.desc)}</description></item>`).join('\n') + '\n</channel>\n</rss>\n');
   return { index: { route: '/guides', url: iurl, title: 'מדריכים לשיווק דיגיטלי', desc: idesc }, guides: out };
-};
+}

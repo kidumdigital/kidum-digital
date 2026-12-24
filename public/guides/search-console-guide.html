@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Search Console למתחילים: אימות אתר, מפת אתר, בדיקת כתובת ובקשת אינדוקס | Kidum Digital</title>
+<meta name="description" content="איך משתמשים ב-Google Search Console: הוספת ואימות אתר, הגשת מפת אתר, בדיקת כתובת ובקשת אינדוקס, דוח ביצועים ודוח דפים.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://kidum.digital/guides/search-console-guide">
+<link rel="alternate" hreflang="he" href="https://kidum.digital/guides/search-console-guide"><link rel="alternate" hreflang="x-default" href="https://kidum.digital/guides/search-console-guide">
+<link rel="alternate" type="application/rss+xml" title="מדריכים | Kidum Digital" href="https://kidum.digital/guides/feed.xml">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
+<meta property="og:type" content="article"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="Kidum Digital">
+<meta property="og:title" content="Google Search Console למתחילים: אימות אתר, מפת אתר, בדיקת כתובת ובקשת אינדוקס"><meta property="og:description" content="איך משתמשים ב-Google Search Console: הוספת ואימות אתר, הגשת מפת אתר, בדיקת כתובת ובקשת אינדוקס, דוח ביצועים ודוח דפים."><meta property="og:url" content="https://kidum.digital/guides/search-console-guide">
+<meta property="og:image" content="https://kidum.digital/og/seo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Google Search Console למתחילים: אימות אתר, מפת אתר, בדיקת כתובת ובקשת אינדוקס"><meta name="twitter:description" content="איך משתמשים ב-Google Search Console: הוספת ואימות אתר, הגשת מפת אתר, בדיקת כתובת ובקשת אינדוקס, דוח ביצועים ודוח דפים."><meta name="twitter:image" content="https://kidum.digital/og/seo.jpg">
+<meta name="author" content="ברק לוי, Kidum Digital">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#0B0F1A;--teal:#12D8C8;--deep:#00897f;--paper:#F4F7F8;--mute:#525c69;--line:#e6eaee}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.75 Heebo,Arial,sans-serif;overflow-x:clip}
+a{color:var(--deep)}a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.skip{position:fixed;top:-60px;right:16px;z-index:9;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px}.skip:focus{top:12px}
+header{position:sticky;top:0;z-index:5;background:#ffffffee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px 20px}
+.logo{display:inline-flex;align-items:center;gap:6px;font:700 22px Poppins,Heebo,sans-serif;color:var(--ink);text-decoration:none;direction:ltr}
+.logo svg{width:16px;height:16px;fill:var(--teal)}.logo b{color:var(--deep);font-weight:600}
+nav{display:flex;gap:18px;margin-inline-start:auto;font-size:16px}nav a{color:var(--ink);text-decoration:none;opacity:.85}nav a:hover,nav a[aria-current]{opacity:1;color:var(--deep)}
+.cta{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;white-space:nowrap;border-radius:999px;background:var(--teal);color:var(--ink);font-weight:700;text-decoration:none;font-size:16px}
+.cta svg{width:14px;height:14px;fill:currentColor}.cta:hover{background:#0fc4b5;color:var(--ink)}
+@media(max-width:760px){nav .hide-m{display:none}.bar{gap:12px}.cta{padding:0 16px}}
+main{max-width:760px;margin:0 auto;padding:34px 20px 60px}
+.crumb{font-size:14px;color:var(--mute)}.crumb a{color:var(--mute)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.12;margin:14px 0 14px;font-weight:800}
+h2{font-size:clamp(24px,3.4vw,30px);line-height:1.2;margin:46px 0 12px;font-weight:800}
+h3{font-size:21px;margin:28px 0 8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:15px;margin-bottom:24px}
+.tldr{background:var(--paper);border-radius:20px;padding:20px 24px;margin:22px 0 10px;border-inline-start:5px solid var(--teal)}
+.tldr strong{display:block;margin-bottom:6px}.tldr ul{margin:0;padding-inline-start:20px}
+li{margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;font-size:19px}details p{margin:10px 0 0;color:#2b3340}
+.box{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:24px;padding:28px}
+.box h2{margin:0 0 8px;color:#fff}.box p{color:#c7cfda;margin:0 0 18px}
+.box .row{display:flex;flex-wrap:wrap;gap:12px}.box .ghost{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #ffffff44;color:#fff;text-decoration:none}
+.author{display:flex;gap:16px;align-items:center;margin-top:36px;padding:20px;border:1px solid var(--line);border-radius:20px}
+.author .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center}.author .av svg{width:22px;fill:var(--teal)}
+.author p{margin:0;font-size:16px;color:var(--mute)}.author b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:18px}
+.card{display:block;padding:22px;border-radius:20px;background:var(--paper);color:var(--ink);text-decoration:none;transition:transform .2s}
+.card:hover{transform:translateY(-3px);color:var(--ink)}.card small{color:var(--deep);font-weight:700;font-size:14px}.card h3{margin:6px 0 8px;font-size:20px;line-height:1.3}.card p{margin:0;color:var(--mute);font-size:16px;line-height:1.6}
+.wide{max-width:1180px}
+footer{background:var(--ink);color:#c7cfda;padding:36px 20px;font-size:15px}
+footer .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between}footer a{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.ck{position:fixed;inset-inline:16px;bottom:16px;z-index:8;max-width:560px;margin-inline-start:auto;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 20px 50px -20px #0B0F1A88,0 0 0 1px var(--line);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
+.ck span{flex:1 1 220px}.ck button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer}.ck button+button{background:var(--paper);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://kidum.digital/guides/search-console-guide#article","headline":"Google Search Console: המדריך המעשי לבעלי עסקים","description":"איך משתמשים ב-Google Search Console: הוספת ואימות אתר, הגשת מפת אתר, בדיקת כתובת ובקשת אינדוקס, דוח ביצועים ודוח דפים.","inLanguage":"he-IL","url":"https://kidum.digital/guides/search-console-guide","mainEntityOfPage":"https://kidum.digital/guides/search-console-guide","image":"https://kidum.digital/og/seo.jpg","datePublished":"2026-12-24","dateModified":"2026-12-24","wordCount":356,"author":{"@type":"Person","@id":"https://kidum.digital/about#barak","name":"ברק לוי","alternateName":"Barak Levi","jobTitle":"מייסד ומנכ״ל Kidum Digital","url":"https://kidum.digital/about","worksFor":{"@id":"https://kidum.digital/#org"}},"publisher":{"@type":"Organization","@id":"https://kidum.digital/#org","name":"Kidum Digital","alternateName":"קידום דיגיטל","url":"https://kidum.digital/","logo":{"@type":"ImageObject","url":"https://kidum.digital/icon-512.png","width":512,"height":512},"sameAs":["https://www.instagram.com/kidum.digital/"]},"about":{"@id":"https://kidum.digital/services/seo#service"},"isPartOf":{"@id":"https://kidum.digital/guides#collection"}},{"@type":"FAQPage","@id":"https://kidum.digital/guides/search-console-guide#faq","mainEntity":[{"@type":"Question","name":"מה ההבדל בין נכס דומיין לנכס קידומת כתובת?","acceptedAnswer":{"@type":"Answer","text":"נכס דומיין כולל את כל הגרסאות והתת דומיינים של האתר ומאומת דרך DNS. נכס קידומת כתובת כולל רק כתובות שמתחילות בכתובת שהוזנה, ואפשר לאמת אותו בכמה דרכים."}},{"@type":"Question","name":"למה העמוד שלי לא באינדקס?","acceptedAnswer":{"@type":"Answer","text":"הסיבות הנפוצות: העמוד חדש וגוגל עוד לא סרקה אותו, יש תג noindex, הוא חסום ב-robots.txt, הוא כפול לעמוד אחר, או שגוגל לא ראתה בו מספיק ערך. כלי בדיקת הכתובת מראה את הסיבה."}},{"@type":"Question","name":"האם בקשת אינדוקס מבטיחה שהעמוד יופיע?","acceptedAnswer":{"@type":"Answer","text":"לא. הבקשה מכניסה את העמוד לתור סריקה. ההחלטה אם להוסיף אותו לאינדקס, ובאיזה מיקום להציג אותו, נשארת אצל גוגל."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ראשי","item":"https://kidum.digital/"},{"@type":"ListItem","position":2,"name":"מדריכים","item":"https://kidum.digital/guides"},{"@type":"ListItem","position":3,"name":"Google Search Console: המדריך המעשי לבעלי עסקים","item":"https://kidum.digital/guides/search-console-guide"}]},{"@type":"Person","@id":"https://kidum.digital/about#barak","name":"ברק לוי","alternateName":"Barak Levi","jobTitle":"מייסד ומנכ״ל Kidum Digital","url":"https://kidum.digital/about","worksFor":{"@id":"https://kidum.digital/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+<header><div class="bar">
+<a class="logo" href="/" aria-label="Kidum Digital, לעמוד הבית">Kidum<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 14h7l-1.5 8.5L20 9.5h-7z"/></svg><b>Digital</b></a>
+<nav aria-label="ראשי"><a class="hide-m" href="/#services">שירותים</a><a href="/guides" aria-current="page">מדריכים</a><a class="hide-m" href="/about">מי אנחנו</a></nav>
+<a class="cta" href="/#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 14h7l-1.5 8.5L20 9.5h-7z"/></svg>בואו נדבר</a>
+</div></header>
+<main id="main">
+<nav class="crumb" aria-label="פירורי לחם"><a href="/">ראשי</a> / <a href="/guides">מדריכים</a> / <span aria-current="page">Google Search Console: המדריך המעשי לבעלי עסקים</span></nav>
+<article>
+<h1>Google Search Console: המדריך המעשי לבעלי עסקים</h1>
+<div class="meta"><span>מאת <a href="/about">ברק לוי</a>, Kidum Digital</span><span>עודכן: <time datetime="2026-12-24">24 בדצמבר 2026</time></span><span>3 דקות קריאה</span></div>
+<div class="tldr"><strong>בקצרה</strong><ul><li>Search Console הוא כלי חינמי של גוגל שמראה איך האתר שלכם מופיע בחיפוש.</li><li>אחרי אימות האתר מגישים מפת אתר, כדי שגוגל תכיר את כל העמודים.</li><li>כלי בדיקת הכתובת מראה אם עמוד נמצא באינדקס, ומאפשר לבקש אינדוקס לעמוד חדש.</li><li>דוח הביצועים מראה על אילו חיפושים הופעתם, כמה לחצו ובאיזה מיקום ממוצע.</li></ul></div>
+<h2>מה זה Search Console</h2><p>Google Search Console הוא כלי חינמי של גוגל לבעלי אתרים. הוא מראה על אילו חיפושים האתר מופיע, כמה אנשים לחצו, אילו עמודים נמצאים באינדקס, ואילו בעיות טכניות גוגל מצאה. זה הכלי הראשון שכל בעל אתר צריך לחבר.</p>
+<h2>שלב 1: הוספה ואימות</h2><p>נכנסים ל-search.google.com/search-console עם חשבון גוגל של העסק, ובוחרים סוג נכס:</p>
+<ul><li><strong>דומיין:</strong> מומלץ. כולל את כל הגרסאות של האתר. האימות נעשה בהוספת רשומת TXT ב-DNS.</li><li><strong>קידומת כתובת:</strong> למשל https://example.co.il/. אפשר לאמת בקובץ HTML, בתג, דרך Google Analytics או Tag Manager.</li></ul>
+<p>אחרי האימות, הנתונים מתחילים להצטבר. ייתכן שיעברו כמה ימים עד שיופיעו.</p>
+<h2>שלב 2: הגשת מפת אתר</h2><p>בתפריט בוחרים "מפות אתר" (Sitemaps), מקלידים את כתובת מפת האתר (לרוב sitemap.xml) ולוחצים "שליחה". מפת האתר עוזרת לגוגל לגלות את כל העמודים, במיוחד עמודים חדשים.</p>
+<h2>שלב 3: בדיקת כתובת ובקשת אינדוקס</h2><p>כשמפרסמים עמוד חדש או חשוב: 1. מוודאים שבחלק העליון של המסך נבחר הנכס הנכון. 2. מדביקים את הכתובת המלאה של העמוד בשורת החיפוש העליונה ("בדיקת כל כתובת URL בנכס"), כולל https, ולוחצים Enter. 3. מחכים לתוצאה. "כתובת ה-URL לא נמצאת ב-Google" היא תוצאה רגילה לעמוד חדש. 4. לוחצים "בקשה להוספה לאינדקס" (Request indexing) ומחכים דקה או שתיים לבדיקה.</p>
+<p>אם זה לא עובד, בודקים: האם נבחר הנכס הנכון, האם הכתובת שייכת לאותו אתר בדיוק, והאם הגעתם למכסה היומית של בקשות. העמוד יכול להיסרק גם בלי בקשה, דרך מפת האתר וקישורים פנימיים.</p>
+<h2>שלב 4: דוח הביצועים</h2><p>הדוח מציג ארבעה נתונים: קליקים, חשיפות, שיעור הקלקה ומיקום ממוצע. אפשר לסנן לפי חיפוש, עמוד, מדינה ומכשיר. שימושים מעשיים: - למצוא חיפושים עם הרבה חשיפות ומעט קליקים, ולשפר את כותרת העמוד ותיאור המטא. - למצוא עמודים במיקומים 5 עד 15, שאפשר לקדם עם שיפור תוכן. - לגלות שאלות שאנשים מחפשים, ולכתוב עליהן תוכן. ראו <a href="/guides/keyword-research">מדריך למחקר מילות מפתח</a>.</p>
+<h2>שלב 5: דוח הדפים וחוויית הדף</h2><ul><li><strong>דפים (אינדוקס):</strong> אילו עמודים באינדקס ולמה אחרים לא.</li><li><strong>Core Web Vitals:</strong> מהירות וחוויית משתמש לפי גולשים אמיתיים. ראו <a href="/guides/website-speed">מדריך למהירות אתר</a>.</li><li><strong>פעולות ידניות ובעיות אבטחה:</strong> אם יש כאן משהו, מטפלים מיד.</li></ul>
+<h2>כל כמה זמן להיכנס</h2><p>פעם בשבוע מספיק לרוב: מבט על הביצועים, בדיקת שגיאות חדשות, ובקשת אינדוקס לעמודים חדשים חשובים.</p>
+<p>אנחנו מחברים, מנטרים ומשפרים את האתר מול Search Console כחלק מ<a href="/services/seo">שירות הקידום האורגני</a>.</p>
+<h2>שאלות נפוצות</h2>
+<details><summary>מה ההבדל בין נכס דומיין לנכס קידומת כתובת?</summary><p>נכס דומיין כולל את כל הגרסאות והתת דומיינים של האתר ומאומת דרך DNS. נכס קידומת כתובת כולל רק כתובות שמתחילות בכתובת שהוזנה, ואפשר לאמת אותו בכמה דרכים.</p></details>
+<details><summary>למה העמוד שלי לא באינדקס?</summary><p>הסיבות הנפוצות: העמוד חדש וגוגל עוד לא סרקה אותו, יש תג noindex, הוא חסום ב-robots.txt, הוא כפול לעמוד אחר, או שגוגל לא ראתה בו מספיק ערך. כלי בדיקת הכתובת מראה את הסיבה.</p></details>
+<details><summary>האם בקשת אינדוקס מבטיחה שהעמוד יופיע?</summary><p>לא. הבקשה מכניסה את העמוד לתור סריקה. ההחלטה אם להוסיף אותו לאינדקס, ובאיזה מיקום להציג אותו, נשארת אצל גוגל.</p></details>
+</article>
+<aside class="box" aria-label="שיחת ייעוץ"><h2>רוצים שנעשה את זה בשבילכם?</h2><p>שיחת ייעוץ חינם של 20 דקות: נבין את העסק, נבדוק מה המצב היום, ונגיד בכנות מה כדאי לעשות קודם.</p>
+<div class="row"><a class="cta" href="/#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 14h7l-1.5 8.5L20 9.5h-7z"/></svg>לשיחת ייעוץ חינם</a><a class="ghost" href="/services/seo">על שירות קידום אורגני SEO ו-GEO</a></div></aside>
+<div class="author"><div class="av"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 14h7l-1.5 8.5L20 9.5h-7z"/></svg></div><p><b>ברק לוי</b>, מייסד ומנכ״ל Kidum Digital. מנהל קמפיינים, אתרים ומערכות CRM לעסקים בישראל מאז 2017. <a href="/about">עוד עלינו</a></p></div>
+<h2>מדריכים נוספים</h2>
+<div class="cards"><a class="card" href="/guides/geo-ai-search"><small>קידום אורגני SEO ו-GEO</small><h3>GEO: איך להופיע בתשובות של ChatGPT, Gemini ו-Perplexity</h3><p>מה זה GEO ובמה הוא שונה מ-SEO, איך מנועי AI בוחרים את מי לצטט, ורשימת עבודה טכנית, תוכנית תוכן וצעדים מחוץ לאתר.</p></a><a class="card" href="/guides/content-that-ranks"><small>קידום אורגני SEO ו-GEO</small><h3>איך כותבים תוכן שגוגל ומנועי AI אוהבים, ושגם מביא לקוחות</h3><p>מה הופך מאמר לתוכן שמדורג ומביא פניות: מענה לכוונת החיפוש, ניסיון אמיתי, מבנה ברור, תשובה ישירה בהתחלה, עדכון, וקישור לשירות.</p></a><a class="card" href="/guides/google-business-profile"><small>קידום אורגני SEO ו-GEO</small><h3>פרופיל העסק בגוגל: איך מקימים ומשפרים כדי להופיע במפות</h3><p>מדריך לפרופיל העסק בגוגל: פתיחה ואימות, קטגוריות, תיאור, שעות, תמונות, שירותים, פוסטים, ביקורות, ומה משפיע על הדירוג המקומי.</p></a></div>
+</main>
+<footer><div class="in">
+<span>© 2017–2026 Kidum Digital · סוכנות שיווק דיגיטלי · <a href="tel:+972772313548">077-2313548</a> · <a href="https://wa.me/972509092293" rel="noopener">וואטסאפ</a></span>
+<ul><li><a href="/services/paid-advertising">קידום ממומן</a></li><li><a href="/services/website-building">בניית אתרים</a></li><li><a href="/services/crm-automation">CRM</a></li><li><a href="/services/ai-agents">סוכני AI</a></li><li><a href="/services/seo">SEO ו-GEO</a></li><li><a href="/privacy">פרטיות</a></li><li><a href="/cookies">עוגיות</a></li><li><a href="/a11y-statement">הצהרת נגישות</a></li></ul>
+</div></footer>
+<div class="ck" id="ck" role="region" aria-label="הודעת עוגיות" hidden><span>אנחנו משתמשים בעוגיות כדי לשפר את האתר ולמדוד קמפיינים. <a href="/cookies">פרטים</a></span><button type="button" data-v="all">אישור</button><button type="button" data-v="necessary">רק הכרחיות</button></div>
+<script>(function(){var c=document.getElementById('ck'),v=null;try{v=localStorage.getItem('kd_ck')}catch(e){}if(!v)c.hidden=false;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;try{localStorage.setItem('kd_ck',b.dataset.v)}catch(e){}c.remove();dispatchEvent(new CustomEvent('kd:consent',{detail:b.dataset.v}))})})();</script>
+<script src="/track.js" defer></script>
+</body>
+</html>
