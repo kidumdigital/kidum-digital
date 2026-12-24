@@ -46,11 +46,20 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 .card{display:block;padding:22px;border-radius:20px;background:var(--paper);color:var(--ink);text-decoration:none;transition:transform .2s}
 .card:hover{transform:translateY(-3px);color:var(--ink)}.card small{color:var(--deep);font-weight:700;font-size:14px}.card h3{margin:6px 0 8px;font-size:20px;line-height:1.3}.card p{margin:0;color:var(--mute);font-size:16px;line-height:1.6}
 .wide{max-width:1180px}
+pre{background:var(--ink);color:#e6f7f5;border-radius:16px;padding:16px 18px;overflow-x:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;text-align:left}
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.topics{display:block;margin:26px 0 8px;padding:22px;border-radius:24px;background:var(--paper)}.topics p{margin:0 0 14px;font-weight:700;font-size:18px}
+.tp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:900px){.tp{grid-template-columns:repeat(4,1fr)}}@media(max-width:420px){.topics{padding:16px}.tp a{padding:10px 12px;gap:8px}.tp b{font-size:16px}.tp i{width:30px;height:30px;font-size:16px}}
+.tp a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:12px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.tp a:hover{border-color:var(--teal);transform:translateY(-2px);color:var(--ink)}.tp b{display:block;font-size:17px;line-height:1.3}.tp small{color:var(--mute);font-size:14px}
+.tp i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:var(--ink);font-style:normal;font-weight:800;font-size:18px}
+.sec{scroll-margin-top:84px}.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-top:46px}.sh h2{margin:0}.sh h2 small{font-size:15px;font-weight:500;color:var(--mute);margin-inline-start:6px}.up{font-size:15px}
+.sec:target .sh h2{color:var(--deep)}
 footer{background:var(--ink);color:#c7cfda;padding:36px 20px;font-size:15px}
 footer .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 26px;justify-content:space-between}footer a{color:#fff}
 footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
 .ck{position:fixed;inset-inline:16px;bottom:16px;z-index:8;max-width:560px;margin-inline-start:auto;background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 20px 50px -20px #0B0F1A88,0 0 0 1px var(--line);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px}
-.ck span{flex:1 1 220px}.ck button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer}.ck button+button{background:var(--paper);color:var(--ink)}
+.ck[hidden]{display:none}.ck span{flex:1 1 220px}.ck button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer}.ck button+button{background:var(--paper);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
 function shell({ title, desc, url, og, ld, body, active }) {
@@ -103,10 +112,15 @@ ${body}
 /* .md guides: header lines (key: value, * summary, ? question / = answer), a line with ---, then a light markdown body */
 function inl(t) { return t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>'); }
 function md(body) {
+  const pre = [];
+  body = body.replace(/^```\n([\s\S]*?)\n```$/gm, (_, c) => `\u0000${pre.push(c) - 1}\u0000`);
+  return mdBlocks(body).replace(/<p>\u0000(\d+)\u0000<\/p>/g, (_, i) => `<pre dir="ltr"><code>${esc(pre[i])}</code></pre>`);
+}
+function mdBlocks(body) {
   return body.trim().split(/\n\s*\n/).map(b => {
     const L = b.split('\n').map(x => x.trim()).filter(Boolean);
-    if (L[0].startsWith('### ')) return `<h3>${inl(L[0].slice(4))}</h3>` + (L.length > 1 ? md(L.slice(1).join('\n')) : '');
-    if (L[0].startsWith('## ')) return `<h2>${inl(L[0].slice(3))}</h2>` + (L.length > 1 ? md(L.slice(1).join('\n')) : '');
+    if (L[0].startsWith('### ')) return `<h3>${inl(L[0].slice(4))}</h3>` + (L.length > 1 ? mdBlocks(L.slice(1).join('\n')) : '');
+    if (L[0].startsWith('## ')) return `<h2>${inl(L[0].slice(3))}</h2>` + (L.length > 1 ? mdBlocks(L.slice(1).join('\n')) : '');
     if (L.every(x => x.startsWith('- '))) return '<ul>' + L.map(x => `<li>${inl(x.slice(2))}</li>`).join('') + '</ul>';
     if (L.every(x => /^\d+\. /.test(x))) return '<ol>' + L.map(x => `<li>${inl(x.replace(/^\d+\. /, ''))}</li>`).join('') + '</ol>';
     return `<p>${inl(L.join(' '))}</p>`;
@@ -136,7 +150,9 @@ function loadAll() {
   return list;
 }
 
-const card = g => `<a class="card" href="/guides/${g.slug}"><small>${esc(SVC[g.service])}</small><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></a>`;
+const TOPICS = Object.fromEntries(Object.entries(SVC).flatMap(([k, v]) => k === 'seo' ? [[k, 'קידום אורגני SEO'], ['geo', 'קידום במנועי AI (GEO)']] : [[k, v]]));
+const tkey = g => (g.topic && TOPICS[g.topic]) ? g.topic : g.service;
+const card = g => `<a class="card" href="/guides/${g.slug}"><small>${esc(TOPICS[tkey(g)])}</small><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p></a>`;
 const ogOf = g => SITE + (fs.existsSync(path.join(PUB, 'og', g.service + '.jpg')) ? `/og/${g.service}.jpg` : '/og.png');
 
 module.exports = buildGuides;
@@ -178,10 +194,10 @@ ${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
     ld: [{ '@type': 'CollectionPage', '@id': iurl + '#collection', url: iurl, name: 'מדריכים לשיווק דיגיטלי', description: idesc, inLanguage: 'he-IL', isPartOf: { '@id': SITE + '/#website' }, publisher: PUBLISHER,
       mainEntity: { '@type': 'ItemList', itemListElement: out.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: g.url, name: g.title })) } },
       { '@type': 'BreadcrumbList', itemListElement: [['ראשי', '/'], ['מדריכים', '/guides']].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }],
-    body: `<div class="wide" style="margin:0 auto"><nav class="crumb" aria-label="פירורי לחם"><a href="/">ראשי</a> / <span aria-current="page">מדריכים</span></nav>
+    body: `<div class="wide" id="top" style="margin:0 auto"><nav class="crumb" aria-label="פירורי לחם"><a href="/">ראשי</a> / <span aria-current="page">מדריכים</span></nav>
 <h1>מדריכים לשיווק דיגיטלי</h1><p style="color:var(--mute);max-width:62ch">תשובות ישירות לשאלות שבעלי עסקים שואלים אותנו כל שבוע: כמה עולה קמפיין, איך בוחרים סוכנות, מה זה CRM, ואיך מופיעים בגוגל וב-ChatGPT. בלי מילים גדולות, עם דוגמאות אמיתיות.</p>
-<nav class="crumb" aria-label="נושאים" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 6px">${Object.entries(SVC).filter(([k]) => list.some(g => g.service === k)).map(([k, n]) => `<a href="#${k}">${esc(n)}</a>`).join('')}</nav>
-${Object.entries(SVC).filter(([k]) => list.some(g => g.service === k)).map(([k, n]) => `<section id="${k}"><h2>${esc(n)}</h2><div class="cards">${list.filter(g => g.service === k).map(card).join('')}</div></section>`).join('\n')}
+<nav class="topics" aria-labelledby="tp-h"><p id="tp-h">בחרו נושא, ונקפוץ ישר למדריכים שלו:</p><div class="tp">${Object.entries(TOPICS).filter(([k]) => list.some(g => tkey(g) === k)).map(([k, n]) => `<a href="#${k}"><span><b>${esc(n)}</b><small>${list.filter(g => tkey(g) === k).length} מדריכים</small></span><i aria-hidden="true">↓</i></a>`).join('')}</div></nav>
+${Object.entries(TOPICS).filter(([k]) => list.some(g => tkey(g) === k)).map(([k, n]) => `<section id="${k}" class="sec"><div class="sh"><h2>${esc(n)} <small>${list.filter(g => tkey(g) === k).length} מדריכים</small></h2><a href="#top" class="up">לכל הנושאים ↑</a></div><div class="cards">${list.filter(g => tkey(g) === k).map(card).join('')}</div></section>`).join('\n')}
 <aside class="box" aria-label="שיחת ייעוץ"><h2>יש לכם שאלה שלא מופיעה כאן?</h2><p>שלחו לנו הודעה, ונענה בעצמנו. אם השאלה חוזרת, היא תהפוך למדריך הבא.</p><div class="row"><a class="cta" href="/#contact">${BOLT}בואו נדבר</a><a class="ghost" href="https://wa.me/972509092293" rel="noopener">וואטסאפ</a></div></aside></div>`.replace('<main', '<main')
   }).replace('<main id="main">', '<main id="main" class="wide" style="max-width:1180px">'));
   const rfc = d => new Date(d + 'T08:00:00Z').toUTCString();
