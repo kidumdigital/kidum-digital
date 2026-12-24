@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..'), PUB = path.join(ROOT, 'public'), SRC = path.join(ROOT, 'src');
 const SITE = 'https://kidum.digital';
-const GUIDES = JSON.parse(fs.readFileSync(path.join(SRC, 'guides', 'guides.json'), 'utf8'));
+const GUIDES = require('./guides.cjs').loadAll();
 /* related guides on service pages: injected as data, rendered by the app */
 const TPL = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8').replace('</head>', `<script>window.KD_GUIDES=${JSON.stringify(GUIDES.map(g => ({ u: g.slug, s: g.service, t: g.title, d: g.desc }))).replace(/</g, '\\u003c')};</script>\n</head>`);
 const META = JSON.parse(fs.readFileSync(path.join(SRC, 'seo.json'), 'utf8'));
