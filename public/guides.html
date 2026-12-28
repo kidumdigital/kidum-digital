@@ -45,6 +45,20 @@ li{margin-bottom:8px}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;font-size:19px}details p{margin:10px 0 0;color:#2b3340}
 .box{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:24px;padding:28px}
 .box h2{margin:0 0 8px;color:#fff}.box p{color:#c7cfda;margin:0 0 18px}
+#lead{scroll-margin-top:84px}
+.lf{display:grid;gap:10px;margin:0 0 14px}.lf label{display:grid;gap:4px;font-size:14px;color:#c7cfda}
+.lf input{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:#fff}
+.lf input:focus{outline:2px solid var(--teal);outline-offset:1px}.lf .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.lf button{justify-self:start;border:0;cursor:pointer;font-family:inherit}.lf .err{min-height:20px;margin:0;color:#ffb4a8;font-size:14px}.lf .err a{color:#fff}
+.lf small{color:#9aa6b6;font-size:13px}.lf small a{color:#c7cfda}
+@media(min-width:700px){.lf .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}
+.mid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:32px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line,#e3e8ee);border-inline-start:4px solid var(--teal)}
+.mid p{margin:0;font-weight:700;color:var(--ink)}.mid span{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:50;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fffffff2;border-top:1px solid #e3e8ee;box-shadow:0 -6px 20px #0b1b2b14}
+.mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.mbar .w{background:#25D366;color:#fff}.mbar .c{background:var(--ink);color:#fff}.mbar .f{background:var(--teal);color:var(--ink)}
+body.hasbar{padding-bottom:76px}.ck:not([hidden])~.mbar{display:none}}
 .box .row{display:flex;flex-wrap:wrap;gap:12px}.box .ghost{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #ffffff44;color:#fff;text-decoration:none}
 .author{display:flex;gap:16px;align-items:center;margin-top:36px;padding:20px;border:1px solid var(--line);border-radius:20px}
 .author .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center}.author .av svg{width:22px;fill:var(--teal)}
@@ -96,6 +110,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 </div></footer>
 <div class="ck" id="ck" role="region" aria-label="הודעת עוגיות" hidden><span>אנחנו משתמשים בעוגיות כדי לשפר את האתר ולמדוד קמפיינים. <a href="/cookies">פרטים</a></span><button type="button" data-v="all">אישור</button><button type="button" data-v="necessary">רק הכרחיות</button></div>
 <script>(function(){var c=document.getElementById('ck'),v=null;try{v=localStorage.getItem('kd_ck')}catch(e){}if(!v)c.hidden=false;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;try{localStorage.setItem('kd_ck',b.dataset.v)}catch(e){}c.remove();dispatchEvent(new CustomEvent('kd:consent',{detail:b.dataset.v}))})})();</script>
+
 <script src="/track.js" defer></script>
 </body>
 </html>
