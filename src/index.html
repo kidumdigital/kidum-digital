@@ -1052,6 +1052,13 @@ footer.site{background:var(--paper);color:var(--mute);font-size:.98rem}
 .fbar{border-top:1px solid #dfe5e9;max-width:1080px;margin-inline:auto;padding:22px max(6vw,20px) 110px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.9rem}
 @media(max-width:900px){.fmain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fmain>div:first-child{grid-column:1/-1}}
 @media(max-width:520px){.fct li{justify-content:center}.fmain{grid-template-columns:minmax(0,1fr);text-align:center}.fabout{margin-inline:auto}.social{justify-content:center}.ind{padding:10px 16px;font-size:.92rem}.inds{gap:8px}}
+/* mobile contact bar (service pages) */
+.kbar{display:none}
+@media(max-width:760px){body.svc .kbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:52;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fffffff2;border-top:1px solid var(--line);box-shadow:0 -6px 20px #0B0F1A14}
+.kbar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.kbar .w{background:#25D366;color:#fff}.kbar .c{background:var(--ink);color:#fff}.kbar .f{background:var(--light);color:var(--ink)}
+body.svc{padding-bottom:76px}body.svc .fab.wa,body.svc #waPop,body.svc .totop{display:none!important}
+body.svc .acc{bottom:calc(86px + env(safe-area-inset-bottom))}body.svc #accPop{bottom:160px}body.svc .cookie{bottom:150px}}
 /* floating */
 .fab{position:fixed;z-index:50;bottom:max(20px,env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 30px -10px #0B0F1A88;transition:transform .25s}
 .fab:hover{transform:translateY(-3px) scale(1.04)}
@@ -1643,6 +1650,7 @@ html{overflow-x:clip}
 <button class="totop" id="totop" aria-label="חזרה לראש העמוד"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15V5M5 10l5-5 5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button class="fab wa" id="waBtn" aria-label="שיחה בוואטסאפ" aria-controls="waPop" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#0B0F1A" id="waPath"/></svg></button>
 <div class="pop" id="waPop" role="dialog" aria-labelledby="waT"><h3 id="waT">ההודעה שתיפתח בוואטסאפ</h3><div class="bubble" id="waMsg"></div><small id="waNote"></small></div>
+<div class="kbar" aria-label="יצירת קשר"><a class="w" id="mbW" data-ev="whatsapp_click" href="https://wa.me/972509092293" target="_blank" rel="noopener">וואטסאפ</a><a class="c" data-ev="phone_click" href="tel:+972772313548">התקשרו</a><a class="f" href="#" data-to="contact">לשיחה חינם</a></div>
 <button class="fab acc" id="accBtn" aria-label="תפריט נגישות" aria-controls="accPop" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6.5" r="2.6" fill="#fff"/><path fill="#fff" d="M6 10.2l.6-2 9.4 2.3 9.4-2.3.6 2-7.2 2v5l3.2 9.4-2 .7-3.4-8.6h-1.2l-3.4 8.6-2-.7 3.2-9.4v-5z"/></svg></button>
 <div class="pop" id="accPop" role="dialog" aria-labelledby="accT" data-lenis-prevent><h3 id="accT">התאמות נגישות</h3><div class="opts" id="opts"></div><small><a href="/a11y-statement">להצהרת הנגישות</a></small></div>
 <div class="cookie" id="cookie" role="region" aria-label="הודעת עוגיות"><span>אנחנו משתמשים בעוגיות כדי לשפר את האתר ולמדוד קמפיינים. <a href="/cookies">פרטים</a></span><span class="ckb"><button type="button" id="cookieNo">רק הכרחיות</button><button type="button" id="cookieOk">אישור</button></span></div>
@@ -1980,9 +1988,9 @@ function legacyHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}
  if(m&&SLR[m[1]])to='/services/'+h;else if(h==='about'||h==='thank-you'||LEGAL[h])to='/'+h;
  if(to){history.replaceState(null,'',to+location.search);return true}return false}
 function nav(to){if(to!==curPath()||location.hash)history.pushState(null,'',to);transition(route)}
-function route(){document.body.classList.remove('nf');const p=curPath(),h=p.slice(1),sm=p.match(/^\/services\/([a-z-]+)(?:\/(\d+))?$/);
+function route(){document.body.classList.remove('nf');document.body.classList.remove('svc');const p=curPath(),h=p.slice(1),sm=p.match(/^\/services\/([a-z-]+)(?:\/(\d+))?$/);
  const m=sm,key=m&&SLR[m[1]];
- if(key){document.body.classList.add('page');page(key,m[2]!==undefined?+m[2]:-1);reveal();
+ if(key){document.body.classList.add('page','svc');page(key,m[2]!==undefined?+m[2]:-1);reveal();
   jumpTop();
   setWa(BY[key].wa,BY[key].t);ctFor(BY[key])}
  else if(h==='thank-you'){document.body.classList.add('page');thanks();jumpTop();setWa(WA_HOME,'עמוד תודה');ctFor(null)}
@@ -2019,6 +2027,7 @@ function lenisStop(on){if(!lenis)return;on?lenis.stop():lenis.start()}
 function smoothTo(target){holdSkip=performance.now()+2500;if(lenis){lenis.scrollTo(target,{offset:typeof target==='number'?0:-90,duration:1.2})}else if(typeof target==='number')scrollTo({top:target,behavior:go});else target.scrollIntoView({behavior:go,block:'start'})}
 function jumpTop(){holdSkip=performance.now()+1500;if(lenis)lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0);setTimeout(()=>{if(scrollY>5){if(lenis)lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0)}},60)}
 
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(!a)return;try{if(window.gtag)gtag('event',a.dataset.ev,{page_path:location.pathname});if(window.dataLayer)dataLayer.push({event:a.dataset.ev})}catch(x){}});
 /* nav */
 function goTo(id){if(id==='home'){smoothTo(0);return}
  const el=$(id);if(!el)return;smoothTo(el);
@@ -2044,7 +2053,7 @@ $('totop').onclick=()=>{smoothTo(0);document.querySelector('.top .logo').focus({
 
 /* whatsapp + cookies + font preview */
 const WA_HOME="היי, הגעתי מהאתר של קידום דיגיטל ואשמח לשמוע איך אתם יכולים להביא לעסק שלי יותר לקוחות.";
-let WA_CUR='';function setWa(m,where){WA_CUR=m;$('waMsg').textContent=m;$('waNote').textContent='';['waCta','waFoot','waGo'].forEach(i=>{const a=$(i);if(a){a.href=waUrl(m);a.target='_blank';a.rel='noopener'}})}
+let WA_CUR='';function setWa(m,where){WA_CUR=m;$('waMsg').textContent=m;$('waNote').textContent='';['waCta','waFoot','waGo','mbW'].forEach(i=>{const a=$(i);if(a){a.href=waUrl(m);a.target='_blank';a.rel='noopener'}})}
 function toggle(btn,pop,other,obtn){const on=!pop.classList.contains('on');pop.classList.toggle('on',on);btn.setAttribute('aria-expanded',String(on));other.classList.remove('on');obtn.setAttribute('aria-expanded','false')}
 $('waBtn').onclick=()=>{window.open(waUrl(WA_CUR||WA_HOME),'_blank','noopener')};
 $('accBtn').onclick=()=>toggle($('accBtn'),$('accPop'),$('waPop'),$('waBtn'));
