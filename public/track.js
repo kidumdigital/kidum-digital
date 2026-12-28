@@ -2,7 +2,7 @@
    Loads unless the visitor chose "רק הכרחיות" (stored as kd_ck=necessary). */
 (function(){
  if(!/(^|\.)kidum\.digital$/.test(location.hostname))return;
- var GTM='GTM-WBTRNJW',GA='G-TL65631CJX',PX='566788331617599',CLARITY='',on=false; /* CLARITY: Microsoft Clarity project ID (heatmaps + recordings) */
+ var GTM='GTM-WBTRNJW',GA='G-TL65631CJX',PX='566788331617599',CLARITY='1008c4dv0pl',on=false; /* CLARITY: Microsoft Clarity project ID (heatmaps + recordings) */
  function choice(){try{return localStorage.getItem('kd_ck')}catch(e){return null}}
  function start(){if(on)return;on=true;
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};

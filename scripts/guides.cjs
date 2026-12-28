@@ -218,7 +218,7 @@ ${midCta(html, g)}
 ${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </article>
 <aside class="box" id="lead" aria-labelledby="lead-h"><h2 id="lead-h">רוצים שנעשה את זה בשבילכם?</h2><p>השאירו פרטים לשיחת ייעוץ חינם של 20 דקות: נבין את העסק, נבדוק מה המצב היום, ונגיד בכנות מה כדאי לעשות קודם. בלי התחייבות.</p>
-<form class="lf" id="lf" novalidate data-svc="${esc(SVC[g.service])}" data-page="guides/${g.slug}"><div class="g3"><label>שם מלא<input id="lf-n" name="name" autocomplete="name" required></label><label>טלפון<input id="lf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>שם העסק<input id="lf-b" name="business" autocomplete="organization" required></label></div>
+<form data-clarity-mask="true" class="lf" id="lf" novalidate data-svc="${esc(SVC[g.service])}" data-page="guides/${g.slug}"><div class="g3"><label>שם מלא<input id="lf-n" name="name" autocomplete="name" required></label><label>טלפון<input id="lf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>שם העסק<input id="lf-b" name="business" autocomplete="organization" required></label></div>
 <label class="hp" aria-hidden="true">אל תמלאו<input id="lf-hp" tabindex="-1" autocomplete="off"></label>
 <button class="cta" type="submit">${BOLT}חזרו אליי</button><p class="err" id="lf-e" role="alert"></p><small>נחזור אליכם בשעות הפעילות, בדרך כלל עוד באותו יום. הפרטים נשמרים לפי <a href="/privacy">מדיניות הפרטיות</a>.</small></form>
 <div class="row"><a class="ghost" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">מעדיפים וואטסאפ?</a><a class="ghost" href="/services/${g.service}">על שירות ${esc(SVC[g.service])}</a></div></aside>
