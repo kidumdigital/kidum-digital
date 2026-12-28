@@ -319,9 +319,9 @@ function legacyHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}
  if(m&&SLR[m[1]])to='/services/'+h;else if(h==='about'||h==='thank-you'||LEGAL[h])to='/'+h;
  if(to){history.replaceState(null,'',to+location.search);return true}return false}
 function nav(to){if(to!==curPath()||location.hash)history.pushState(null,'',to);transition(route)}
-function route(){document.body.classList.remove('nf');const p=curPath(),h=p.slice(1),sm=p.match(/^\/services\/([a-z-]+)(?:\/(\d+))?$/);
+function route(){document.body.classList.remove('nf');document.body.classList.remove('svc');const p=curPath(),h=p.slice(1),sm=p.match(/^\/services\/([a-z-]+)(?:\/(\d+))?$/);
  const m=sm,key=m&&SLR[m[1]];
- if(key){document.body.classList.add('page');page(key,m[2]!==undefined?+m[2]:-1);reveal();
+ if(key){document.body.classList.add('page','svc');page(key,m[2]!==undefined?+m[2]:-1);reveal();
   jumpTop();
   setWa(BY[key].wa,BY[key].t);ctFor(BY[key])}
  else if(h==='thank-you'){document.body.classList.add('page');thanks();jumpTop();setWa(WA_HOME,'עמוד תודה');ctFor(null)}
@@ -358,6 +358,7 @@ function lenisStop(on){if(!lenis)return;on?lenis.stop():lenis.start()}
 function smoothTo(target){holdSkip=performance.now()+2500;if(lenis){lenis.scrollTo(target,{offset:typeof target==='number'?0:-90,duration:1.2})}else if(typeof target==='number')scrollTo({top:target,behavior:go});else target.scrollIntoView({behavior:go,block:'start'})}
 function jumpTop(){holdSkip=performance.now()+1500;if(lenis)lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0);setTimeout(()=>{if(scrollY>5){if(lenis)lenis.scrollTo(0,{immediate:true,force:true});scrollTo(0,0)}},60)}
 
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ev]');if(!a)return;try{if(window.gtag)gtag('event',a.dataset.ev,{page_path:location.pathname});if(window.dataLayer)dataLayer.push({event:a.dataset.ev})}catch(x){}});
 /* nav */
 function goTo(id){if(id==='home'){smoothTo(0);return}
  const el=$(id);if(!el)return;smoothTo(el);
@@ -383,7 +384,7 @@ $('totop').onclick=()=>{smoothTo(0);document.querySelector('.top .logo').focus({
 
 /* whatsapp + cookies + font preview */
 const WA_HOME="היי, הגעתי מהאתר של קידום דיגיטל ואשמח לשמוע איך אתם יכולים להביא לעסק שלי יותר לקוחות.";
-let WA_CUR='';function setWa(m,where){WA_CUR=m;$('waMsg').textContent=m;$('waNote').textContent='';['waCta','waFoot','waGo'].forEach(i=>{const a=$(i);if(a){a.href=waUrl(m);a.target='_blank';a.rel='noopener'}})}
+let WA_CUR='';function setWa(m,where){WA_CUR=m;$('waMsg').textContent=m;$('waNote').textContent='';['waCta','waFoot','waGo','mbW'].forEach(i=>{const a=$(i);if(a){a.href=waUrl(m);a.target='_blank';a.rel='noopener'}})}
 function toggle(btn,pop,other,obtn){const on=!pop.classList.contains('on');pop.classList.toggle('on',on);btn.setAttribute('aria-expanded',String(on));other.classList.remove('on');obtn.setAttribute('aria-expanded','false')}
 $('waBtn').onclick=()=>{window.open(waUrl(WA_CUR||WA_HOME),'_blank','noopener')};
 $('accBtn').onclick=()=>toggle($('accBtn'),$('accPop'),$('waPop'),$('waBtn'));
