@@ -38,6 +38,20 @@ li{margin-bottom:8px}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;font-size:19px}details p{margin:10px 0 0;color:#2b3340}
 .box{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:24px;padding:28px}
 .box h2{margin:0 0 8px;color:#fff}.box p{color:#c7cfda;margin:0 0 18px}
+#lead{scroll-margin-top:84px}
+.lf{display:grid;gap:10px;margin:0 0 14px}.lf label{display:grid;gap:4px;font-size:14px;color:#c7cfda}
+.lf input{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:#fff}
+.lf input:focus{outline:2px solid var(--teal);outline-offset:1px}.lf .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.lf button{justify-self:start;border:0;cursor:pointer;font-family:inherit}.lf .err{min-height:20px;margin:0;color:#ffb4a8;font-size:14px}.lf .err a{color:#fff}
+.lf small{color:#9aa6b6;font-size:13px}.lf small a{color:#c7cfda}
+@media(min-width:700px){.lf .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}
+.mid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:32px 0;padding:18px 20px;border-radius:18px;background:var(--paper);border:1px solid var(--line,#e3e8ee);border-inline-start:4px solid var(--teal)}
+.mid p{margin:0;font-weight:700;color:var(--ink)}.mid span{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.mbar{display:none}
+@media(max-width:760px){.mbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:50;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fffffff2;border-top:1px solid #e3e8ee;box-shadow:0 -6px 20px #0b1b2b14}
+.mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.mbar .w{background:#25D366;color:#fff}.mbar .c{background:var(--ink);color:#fff}.mbar .f{background:var(--teal);color:var(--ink)}
+body.hasbar{padding-bottom:76px}.ck:not([hidden])~.mbar{display:none}}
 .box .row{display:flex;flex-wrap:wrap;gap:12px}.box .ghost{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #ffffff44;color:#fff;text-decoration:none}
 .author{display:flex;gap:16px;align-items:center;margin-top:36px;padding:20px;border:1px solid var(--line);border-radius:20px}
 .author .av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center}.author .av svg{width:22px;fill:var(--teal)}
@@ -62,7 +76,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 .ck[hidden]{display:none}.ck span{flex:1 1 220px}.ck button{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer}.ck button+button{background:var(--paper);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
-function shell({ title, desc, url, og, ld, body, active }) {
+function shell({ title, desc, url, og, ld, body, active, extra = '' }) {
   return `<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -103,6 +117,7 @@ ${body}
 </div></footer>
 <div class="ck" id="ck" role="region" aria-label="הודעת עוגיות" hidden><span>אנחנו משתמשים בעוגיות כדי לשפר את האתר ולמדוד קמפיינים. <a href="/cookies">פרטים</a></span><button type="button" data-v="all">אישור</button><button type="button" data-v="necessary">רק הכרחיות</button></div>
 <script>(function(){var c=document.getElementById('ck'),v=null;try{v=localStorage.getItem('kd_ck')}catch(e){}if(!v)c.hidden=false;c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;try{localStorage.setItem('kd_ck',b.dataset.v)}catch(e){}c.remove();dispatchEvent(new CustomEvent('kd:consent',{detail:b.dataset.v}))})})();</script>
+${extra}
 <script src="/track.js" defer></script>
 </body>
 </html>
@@ -157,6 +172,34 @@ const ogOf = g => SITE + (fs.existsSync(path.join(PUB, 'og', g.service + '.jpg')
 
 module.exports = buildGuides;
 module.exports.loadAll = loadAll;
+const WA_NUM = '972509092293';
+const waGuide = g => `https://wa.me/${WA_NUM}?text=${encodeURIComponent(`היי, קראתי את המדריך "${g.title}" באתר ואשמח לשיחה`)}`;
+function midCta(html, g) {
+  const box = `<div class="mid"><p>רוצים שנבדוק את זה אצלכם?<span>שיחת ייעוץ חינם, בלי התחייבות.</span></p><a class="cta" href="#lead">${BOLT}לשיחה חינם</a></div>`;
+  let n = 0;
+  return html.replace(/<h2[ >]/g, m => (++n === 3 ? box + '\n' + m : m));
+}
+const MBAR = g => `<div class="mbar" aria-label="יצירת קשר"><a class="w" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">וואטסאפ</a><a class="c" data-ev="phone_click" href="tel:+972772313548">התקשרו</a><a class="f" href="#lead">לשיחה חינם</a></div>`;
+const LEADJS = `<script>(function(){var f=document.getElementById('lf');if(!f)return;document.body.classList.add('hasbar');var tok=null,t0=0,busy=false,E=document.getElementById('lf-e');
+function v(i){return (document.getElementById(i).value||'').trim()}
+function getTok(){if(tok)return;tok='…';t0=Date.now();fetch('/api/lead?t=1').then(function(r){return r.json()}).then(function(j){tok=j.tok||null}).catch(function(){tok=null})}
+f.addEventListener('focusin',getTok);f.addEventListener('pointerdown',getTok);
+function utm(){var q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','ttclid'].forEach(function(k){var x=q.get(k);try{if(x)sessionStorage.setItem('kd_'+k,x);else x=sessionStorage.getItem('kd_'+k)}catch(e){}if(x)o[k]=x});return o}utm();
+function wa(d){return 'https://wa.me/${WA_NUM}?text='+encodeURIComponent('היי, השארתי פרטים באתר:\\nשם: '+d.name+'\\nטלפון: '+d.phone+'\\nעסק: '+d.business)}
+f.addEventListener('submit',async function(e){e.preventDefault();if(busy)return;E.textContent='';
+var d={name:v('lf-n'),phone:v('lf-p').replace(/[^\\d+]/g,''),business:v('lf-b'),services:[f.dataset.svc],page:f.dataset.page,referrer:document.referrer||'',utm:utm(),hp:v('lf-hp'),ts:new Date().toISOString()};
+if(d.name.length<2){E.textContent='נא למלא שם מלא.';document.getElementById('lf-n').focus();return}
+if(d.phone.replace(/\\D/g,'').length<9){E.textContent='נא למלא מספר טלפון תקין.';document.getElementById('lf-p').focus();return}
+if(!d.business){E.textContent='נא למלא את שם העסק.';document.getElementById('lf-b').focus();return}
+try{sessionStorage.setItem('kd_name',d.name)}catch(e){}
+if(d.hp){location.href='/thank-you';return}
+busy=true;var b=f.querySelector('button'),t=b.innerHTML;b.disabled=true;b.textContent='שולחים...';
+if(!tok||tok==='…'){getTok();await new Promise(function(r){setTimeout(r,1500)})}
+var wait=2600-(Date.now()-t0);if(wait>0)await new Promise(function(r){setTimeout(r,wait)});d.tok=tok;d.el=t0?Date.now()-t0:0;
+try{var r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true});if(!r.ok)throw 0;location.href='/thank-you'}
+catch(x){E.innerHTML='משהו השתבש בשליחה. <a href="'+wa(d)+'" rel="noopener">שלחו לנו את הפרטים בוואטסאפ</a> או התקשרו 077-2313548.';busy=false;b.disabled=false;b.innerHTML=t}});
+document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(!a)return;try{if(window.gtag)gtag('event',a.dataset.ev,{page_path:location.pathname});if(window.dataLayer)dataLayer.push({event:a.dataset.ev})}catch(x){}});
+})();</script>`;
 function buildGuides() {
   const list = loadAll();
   fs.mkdirSync(path.join(PUB, 'guides'), { recursive: true });
@@ -170,12 +213,15 @@ function buildGuides() {
 <h1>${esc(g.title)}</h1>
 <div class="meta"><span>מאת <a href="/about">ברק לוי</a>, Kidum Digital</span><span>עודכן: <time datetime="${upd}">${heDate(upd)}</time></span><span>${mins} דקות קריאה</span></div>
 <div class="tldr"><strong>בקצרה</strong><ul>${g.tldr.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
-${html}
+${midCta(html, g)}
 <h2>שאלות נפוצות</h2>
 ${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </article>
-<aside class="box" aria-label="שיחת ייעוץ"><h2>רוצים שנעשה את זה בשבילכם?</h2><p>שיחת ייעוץ חינם של 20 דקות: נבין את העסק, נבדוק מה המצב היום, ונגיד בכנות מה כדאי לעשות קודם.</p>
-<div class="row"><a class="cta" href="/#contact">${BOLT}לשיחת ייעוץ חינם</a><a class="ghost" href="/services/${g.service}">על שירות ${esc(SVC[g.service])}</a></div></aside>
+<aside class="box" id="lead" aria-labelledby="lead-h"><h2 id="lead-h">רוצים שנעשה את זה בשבילכם?</h2><p>השאירו פרטים לשיחת ייעוץ חינם של 20 דקות: נבין את העסק, נבדוק מה המצב היום, ונגיד בכנות מה כדאי לעשות קודם. בלי התחייבות.</p>
+<form class="lf" id="lf" novalidate data-svc="${esc(SVC[g.service])}" data-page="guides/${g.slug}"><div class="g3"><label>שם מלא<input id="lf-n" name="name" autocomplete="name" required></label><label>טלפון<input id="lf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>שם העסק<input id="lf-b" name="business" autocomplete="organization" required></label></div>
+<label class="hp" aria-hidden="true">אל תמלאו<input id="lf-hp" tabindex="-1" autocomplete="off"></label>
+<button class="cta" type="submit">${BOLT}חזרו אליי</button><p class="err" id="lf-e" role="alert"></p><small>נחזור אליכם בשעות הפעילות, בדרך כלל עוד באותו יום. הפרטים נשמרים לפי <a href="/privacy">מדיניות הפרטיות</a>.</small></form>
+<div class="row"><a class="ghost" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">מעדיפים וואטסאפ?</a><a class="ghost" href="/services/${g.service}">על שירות ${esc(SVC[g.service])}</a></div></aside>
 <div class="author"><div class="av">${BOLT}</div><p><b>ברק לוי</b>, מייסד ומנכ״ל Kidum Digital. מנהל קמפיינים, אתרים ומערכות CRM לעסקים בישראל מאז 2017. <a href="/about">עוד עלינו</a></p></div>
 <h2>מדריכים נוספים</h2>
 <div class="cards">${related.map(card).join('')}</div>`;
@@ -186,7 +232,7 @@ ${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
       { '@type': 'BreadcrumbList', itemListElement: [['ראשי', '/'], ['מדריכים', '/guides'], [g.title, '/guides/' + g.slug]].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) },
       AUTHOR
     ];
-    fs.writeFileSync(path.join(PUB, 'guides', g.slug + '.html'), shell({ title: g.seo, desc: g.desc, url, og: ogOf(g), ld, body, active: 'article' }));
+    fs.writeFileSync(path.join(PUB, 'guides', g.slug + '.html'), shell({ title: g.seo, desc: g.desc, url, og: ogOf(g), ld, body, active: 'article', extra: MBAR(g) + LEADJS }));
     out.push({ route: '/guides/' + g.slug, url, title: g.title, desc: g.desc, date: g.date, updated: upd, text: `${g.tldr.join('\n')}\n\n${txt(html.replace(/<\/(p|li|h2|h3)>/g, '\n'))}\n\n${g.faq.map(([q, a]) => q + ' ' + a).join('\n')}`, faq: g.faq });
   }
   const iurl = SITE + '/guides', idesc = 'מדריכים מעשיים בעברית על קמפיינים ממומנים, בניית אתרים, CRM, בוטים של AI וקידום אורגני ב-Google וב-ChatGPT, מהצוות של Kidum Digital.';
