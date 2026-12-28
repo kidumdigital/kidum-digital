@@ -46,6 +46,15 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 .box{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:24px;padding:28px}
 .box h2{margin:0 0 8px;color:#fff}.box p{color:#c7cfda;margin:0 0 18px}
 #lead{scroll-margin-top:84px}
+.calc{display:grid;gap:14px;margin:24px 0;padding:22px;border-radius:20px;background:var(--paper);border:1px solid #e3e8ee}
+@media(min-width:700px){.calc{grid-template-columns:1fr 1fr}}
+.cf{display:grid;gap:6px}.cf>span:first-child{font-weight:700;color:var(--ink)}.cf small{color:var(--mute);font-size:13px}
+.ci{display:flex;align-items:center;gap:8px}.ci input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #cfd8e3;background:#fff;color:var(--ink)}
+.ci input:focus{outline:2px solid var(--teal);outline-offset:1px}.ci em{font-style:normal;color:var(--mute);min-width:3.5em}
+.cres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}@media(min-width:700px){.cres{grid-template-columns:repeat(4,1fr)}}
+.cres div{background:var(--ink);color:#fff;border-radius:16px;padding:16px;display:grid;gap:4px}.cres span{color:#c7cfda;font-size:14px}.cres b{font-size:1.5rem}.cres b.neg{color:#ffb4a8}
+.cmsg{font-weight:700;color:var(--ink);min-height:1.5em}
+.calcl{display:grid;gap:4px;margin:18px 0 0;padding:16px 20px;border-radius:18px;background:var(--ink);color:#fff;text-decoration:none}.calcl span{color:#c7cfda}.calcl:hover b{color:var(--teal)}
 .lf{display:grid;gap:10px;margin:0 0 14px}.lf label{display:grid;gap:4px;font-size:14px;color:#c7cfda}
 .lf input{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:#fff}
 .lf input:focus{outline:2px solid var(--teal);outline-offset:1px}.lf .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -97,6 +106,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 <h1>סינון לידים עם AI: איך הבוט מזהה מי מוכן לקנות</h1>
 <div class="meta"><span>מאת <a href="/about">ברק לוי</a>, Kidum Digital</span><span>עודכן: <time datetime="2026-12-24">24 בדצמבר 2026</time></span><span>3 דקות קריאה</span></div>
 <div class="tldr"><strong>בקצרה</strong><ul><li>אנשי מכירות מבזבזים הרבה זמן על לידים לא מתאימים. AI יכול לעשות את הסינון הראשון.</li><li>הבוט שואל כמה שאלות קצרות בשיחה טבעית: מה הצורך, באיזה אזור, מתי ומה התקציב.</li><li>לפי התשובות הליד מסומן, ולידים חמים מועברים מיד לאיש מכירות.</li><li>כל המידע נרשם ב-CRM, כך שאיש המכירות מתחיל את השיחה מוכן.</li></ul></div>
+
 <h2>הבעיה</h2><p>קמפיין מביא 100 לידים. חלקם מוכנים לקנות עכשיו, חלקם רק בודקים מחירים, וחלקם בכלל לא באזור השירות. כשאיש המכירות מתקשר לכולם לפי הסדר, הלידים החמים מחכים, ולפעמים מתקררים.</p>
 <h2>מה הבוט עושה</h2><p>מיד כשליד נכנס, הבוט פונה אליו בוואטסאפ, מציג את עצמו, ושואל כמה שאלות קצרות: - <strong>מה הצורך?</strong> איזה שירות או מוצר. - <strong>איפה?</strong> אזור או עיר, אם רלוונטי. - <strong>מתי?</strong> דחוף, בחודש הקרוב, או רק בודקים. - <strong>היקף או תקציב,</strong> כשזה רלוונטי ולא מרתיע.</p>
 <p>הבוט מבין גם תשובות חופשיות ("צריך את זה אתמול"), לא רק בחירה מתפריט.</p>
@@ -113,7 +123,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 <details><summary>האם הבוט מחליט במקום איש המכירות?</summary><p>לא. הבוט ממיין ומסכם. ההחלטה ושיחת המכירה נשארות אצל בני אדם, והם יכולים לשנות כל סימון.</p></details>
 </article>
 <aside class="box" id="lead" aria-labelledby="lead-h"><h2 id="lead-h">רוצים שנעשה את זה בשבילכם?</h2><p>השאירו פרטים לשיחת ייעוץ חינם של 20 דקות: נבין את העסק, נבדוק מה המצב היום, ונגיד בכנות מה כדאי לעשות קודם. בלי התחייבות.</p>
-<form data-clarity-mask="true" class="lf" id="lf" novalidate data-svc="סוכני AI" data-page="guides/ai-lead-qualification"><div class="g3"><label>שם מלא<input id="lf-n" name="name" autocomplete="name" required></label><label>טלפון<input id="lf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>שם העסק<input id="lf-b" name="business" autocomplete="organization" required></label></div>
+<form data-clarity-mask="true" class="lf" id="lf" novalidate data-svc="סוכני AI" data-page="guides/ai-lead-qualification" data-k="ai"><div class="g3"><label>שם מלא<input id="lf-n" name="name" autocomplete="name" required></label><label>טלפון<input id="lf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>שם העסק<input id="lf-b" name="business" autocomplete="organization" required></label></div>
 <label class="hp" aria-hidden="true">אל תמלאו<input id="lf-hp" tabindex="-1" autocomplete="off"></label>
 <button class="cta" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 14h7l-1.5 8.5L20 9.5h-7z"/></svg>חזרו אליי</button><p class="err" id="lf-e" role="alert"></p><small>נחזור אליכם בשעות הפעילות, בדרך כלל עוד באותו יום. הפרטים נשמרים לפי <a href="/privacy">מדיניות הפרטיות</a>.</small></form>
 <div class="row"><a class="ghost" data-ev="whatsapp_click" href="https://wa.me/972509092293?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%22%D7%A1%D7%99%D7%A0%D7%95%D7%9F%20%D7%9C%D7%99%D7%93%D7%99%D7%9D%20%D7%A2%D7%9D%20AI%3A%20%D7%90%D7%99%D7%9A%20%D7%94%D7%91%D7%95%D7%98%20%D7%9E%D7%96%D7%94%D7%94%20%D7%9E%D7%99%20%D7%9E%D7%95%D7%9B%D7%9F%20%D7%9C%D7%A7%D7%A0%D7%95%D7%AA%22%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%94" rel="noopener">מעדיפים וואטסאפ?</a><a class="ghost" href="/services/ai-agents">על שירות סוכני AI</a></div></aside>
@@ -138,7 +148,7 @@ var d={name:v('lf-n'),phone:v('lf-p').replace(/[^\d+]/g,''),business:v('lf-b'),s
 if(d.name.length<2){E.textContent='נא למלא שם מלא.';document.getElementById('lf-n').focus();return}
 if(d.phone.replace(/\D/g,'').length<9){E.textContent='נא למלא מספר טלפון תקין.';document.getElementById('lf-p').focus();return}
 if(!d.business){E.textContent='נא למלא את שם העסק.';document.getElementById('lf-b').focus();return}
-try{sessionStorage.setItem('kd_name',d.name)}catch(e){}
+try{sessionStorage.setItem('kd_name',d.name);sessionStorage.setItem('kd_svc',f.dataset.k||'')}catch(e){}
 if(d.hp){location.href='/thank-you';return}
 busy=true;var b=f.querySelector('button'),t=b.innerHTML;b.disabled=true;b.textContent='שולחים...';
 if(!tok||tok==='…'){getTok();await new Promise(function(r){setTimeout(r,1500)})}

@@ -39,6 +39,15 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 .box{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:24px;padding:28px}
 .box h2{margin:0 0 8px;color:#fff}.box p{color:#c7cfda;margin:0 0 18px}
 #lead{scroll-margin-top:84px}
+.calc{display:grid;gap:14px;margin:24px 0;padding:22px;border-radius:20px;background:var(--paper);border:1px solid #e3e8ee}
+@media(min-width:700px){.calc{grid-template-columns:1fr 1fr}}
+.cf{display:grid;gap:6px}.cf>span:first-child{font-weight:700;color:var(--ink)}.cf small{color:var(--mute);font-size:13px}
+.ci{display:flex;align-items:center;gap:8px}.ci input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #cfd8e3;background:#fff;color:var(--ink)}
+.ci input:focus{outline:2px solid var(--teal);outline-offset:1px}.ci em{font-style:normal;color:var(--mute);min-width:3.5em}
+.cres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}@media(min-width:700px){.cres{grid-template-columns:repeat(4,1fr)}}
+.cres div{background:var(--ink);color:#fff;border-radius:16px;padding:16px;display:grid;gap:4px}.cres span{color:#c7cfda;font-size:14px}.cres b{font-size:1.5rem}.cres b.neg{color:#ffb4a8}
+.cmsg{font-weight:700;color:var(--ink);min-height:1.5em}
+.calcl{display:grid;gap:4px;margin:18px 0 0;padding:16px 20px;border-radius:18px;background:var(--ink);color:#fff;text-decoration:none}.calcl span{color:#c7cfda}.calcl:hover b{color:var(--teal)}
 .lf{display:grid;gap:10px;margin:0 0 14px}.lf label{display:grid;gap:4px;font-size:14px;color:#c7cfda}
 .lf input{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:#fff}
 .lf input:focus{outline:2px solid var(--teal);outline-offset:1px}.lf .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -173,12 +182,18 @@ const ogOf = g => SITE + (fs.existsSync(path.join(PUB, 'og', g.service + '.jpg')
 module.exports = buildGuides;
 module.exports.loadAll = loadAll;
 const WA_NUM = '972509092293';
+const SVCK = { 'paid-advertising': 'ads', 'website-building': 'web', 'social-media': 'soc', seo: 'seo', 'ai-agents': 'ai', 'crm-automation': 'crm' };
 const waGuide = g => `https://wa.me/${WA_NUM}?text=${encodeURIComponent(`היי, קראתי את המדריך "${g.title}" באתר ואשמח לשיחה`)}`;
 function midCta(html, g) {
   const box = `<div class="mid"><p>רוצים שנבדוק את זה אצלכם?<span>שיחת ייעוץ חינם, בלי התחייבות.</span></p><a class="cta" href="#lead">${BOLT}לשיחה חינם</a></div>`;
   let n = 0;
   return html.replace(/<h2[ >]/g, m => (++n === 3 ? box + '\n' + m : m));
 }
+const leadBox = g => `<aside class="box" id="lead" aria-labelledby="lead-h"><h2 id="lead-h">רוצים שנעשה את זה בשבילכם?</h2><p>השאירו פרטים לשיחת ייעוץ חינם של 20 דקות: נבין את העסק, נבדוק מה המצב היום, ונגיד בכנות מה כדאי לעשות קודם. בלי התחייבות.</p>
+<form data-clarity-mask="true" class="lf" id="lf" novalidate data-svc="${esc(SVC[g.service])}" data-page="guides/${g.slug}" data-k="${SVCK[g.service]||''}"><div class="g3"><label>שם מלא<input id="lf-n" name="name" autocomplete="name" required></label><label>טלפון<input id="lf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>שם העסק<input id="lf-b" name="business" autocomplete="organization" required></label></div>
+<label class="hp" aria-hidden="true">אל תמלאו<input id="lf-hp" tabindex="-1" autocomplete="off"></label>
+<button class="cta" type="submit">${BOLT}חזרו אליי</button><p class="err" id="lf-e" role="alert"></p><small>נחזור אליכם בשעות הפעילות, בדרך כלל עוד באותו יום. הפרטים נשמרים לפי <a href="/privacy">מדיניות הפרטיות</a>.</small></form>
+<div class="row"><a class="ghost" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">מעדיפים וואטסאפ?</a><a class="ghost" href="/services/${g.service}">על שירות ${esc(SVC[g.service])}</a></div></aside>`;
 const MBAR = g => `<div class="mbar" aria-label="יצירת קשר"><a class="w" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">וואטסאפ</a><a class="c" data-ev="phone_click" href="tel:+972772313548">התקשרו</a><a class="f" href="#lead">השאירו פרטים</a></div>`;
 const LEADJS = `<script>(function(){var f=document.getElementById('lf');if(!f)return;document.body.classList.add('hasbar');var tok=null,t0=0,busy=false,E=document.getElementById('lf-e');
 function v(i){return (document.getElementById(i).value||'').trim()}
@@ -191,7 +206,7 @@ var d={name:v('lf-n'),phone:v('lf-p').replace(/[^\\d+]/g,''),business:v('lf-b'),
 if(d.name.length<2){E.textContent='נא למלא שם מלא.';document.getElementById('lf-n').focus();return}
 if(d.phone.replace(/\\D/g,'').length<9){E.textContent='נא למלא מספר טלפון תקין.';document.getElementById('lf-p').focus();return}
 if(!d.business){E.textContent='נא למלא את שם העסק.';document.getElementById('lf-b').focus();return}
-try{sessionStorage.setItem('kd_name',d.name)}catch(e){}
+try{sessionStorage.setItem('kd_name',d.name);sessionStorage.setItem('kd_svc',f.dataset.k||'')}catch(e){}
 if(d.hp){location.href='/thank-you';return}
 busy=true;var b=f.querySelector('button'),t=b.innerHTML;b.disabled=true;b.textContent='שולחים...';
 if(!tok||tok==='…'){getTok();await new Promise(function(r){setTimeout(r,1500)})}
@@ -200,6 +215,59 @@ try{var r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'applic
 catch(x){E.innerHTML='משהו השתבש בשליחה. <a href="'+wa(d)+'" rel="noopener">שלחו לנו את הפרטים בוואטסאפ</a> או התקשרו 077-2313548.';busy=false;b.disabled=false;b.innerHTML=t}});
 document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(!a)return;try{if(window.gtag)gtag('event',a.dataset.ev,{page_path:location.pathname});if(window.dataLayer)dataLayer.push({event:a.dataset.ev})}catch(x){}});
 })();</script>`;
+
+function buildCalc(out) {
+  const g = { slug: 'ad-budget-calculator', service: 'paid-advertising', title: 'מחשבון תקציב פרסום' };
+  const url = `${SITE}/guides/${g.slug}`, today = new Date().toISOString().slice(0, 10);
+  const desc = 'מחשבון חינמי: כמה לידים ותקציב פרסום חודשי צריך כדי להגיע למספר הלקוחות שאתם רוצים, כמה יעלה כל לקוח, והאם הקמפיין ירוויח.';
+  const faq = [
+    ['מאיפה לוקחים את העלות לליד?', 'מהדוחות בחשבון המודעות (גוגל או מטא), מקמפיינים קודמים, או מהערכה שקיבלתם. אם אין לכם נתון, התחילו בהערכה זהירה ובדקו אותה אחרי שבועיים או שלושה של קמפיין.'],
+    ['למה אחוז הסגירה כל כך חשוב?', 'כי הוא קובע כמה לידים צריך בשביל כל לקוח. שיפור באחוז הסגירה, למשל בזכות מענה מהיר יותר, מוריד את העלות ללקוח בלי להגדיל את התקציב.'],
+    ['האם התוצאה היא הבטחה?', 'לא. זה חישוב לפי המספרים שהזנתם. העלות לליד משתנה לפי תחום, אזור, עונה, איכות המודעות ודף הנחיתה.']
+  ];
+  const fld = (id, label, val, hint, suf) => `<label class="cf"><span>${label}</span><span class="ci"><input id="${id}" type="number" inputmode="decimal" min="0" step="any" value="${val}">${suf ? `<em>${suf}</em>` : ''}</span><small>${hint}</small></label>`;
+  const body = `<nav class="crumb" aria-label="פירורי לחם"><a href="/">ראשי</a> / <a href="/guides">מדריכים</a> / <span aria-current="page">${g.title}</span></nav>
+<article>
+<h1>מחשבון תקציב פרסום: כמה צריך להשקיע כדי לקבל לקוחות?</h1>
+<p>מזינים כמה לקוחות רוצים בחודש, ומקבלים כמה לידים צריך, איזה תקציב פרסום זה דורש, כמה יעלה כל לקוח, והאם זה משתלם. <strong>המספרים שמופיעים הם דוגמה בלבד:</strong> שנו אותם לפי העסק שלכם.</p>
+<form class="calc" id="calc" onsubmit="return false">
+${fld('c-cust', 'כמה לקוחות חדשים אתם רוצים בחודש?', 10, 'המטרה החודשית שלכם.', 'לקוחות')}
+${fld('c-close', 'מכל 100 לידים, כמה הופכים ללקוחות?', 20, 'אחוז הסגירה. בדקו ב-CRM או העריכו לפי הניסיון.', '%')}
+${fld('c-cpl', 'כמה עולה ליד אחד?', 80, 'מהדוחות בחשבון המודעות, או הערכה.', '₪')}
+${fld('c-profit', 'כמה רווח נשאר לכם מלקוח ממוצע?', 1500, 'רווח, לא מחזור: אחרי עלויות ישירות.', '₪')}
+</form>
+<div class="cres" id="cres" aria-live="polite">
+<div><span>לידים בחודש</span><b id="r-leads">-</b></div>
+<div><span>תקציב פרסום חודשי</span><b id="r-budget">-</b></div>
+<div><span>עלות לכל לקוח</span><b id="r-cac">-</b></div>
+<div><span>רווח אחרי הפרסום</span><b id="r-net">-</b></div>
+</div>
+<p class="cmsg" id="cmsg"></p>
+<h2>איך לקרוא את התוצאה</h2>
+<ul><li><strong>עלות לכל לקוח</strong> היא עלות הליד חלקי אחוז הסגירה. כל עוד היא נמוכה מהרווח מלקוח, הפרסום משתלם.</li><li><strong>רווח אחרי הפרסום</strong> הוא הרווח מכל הלקוחות, פחות תקציב הפרסום. הוא לא כולל דמי ניהול ועלויות נוספות.</li><li>אם התוצאה שלילית, יש שלוש דרכים לשפר: להוריד את העלות לליד, לשפר את אחוז הסגירה, או להגדיל את הרווח מלקוח.</li></ul>
+<p>עוד על המדדים ב<a href="/guides/ad-metrics-roas-cpa">מדריך ל-ROAS, CPA ו-CPL</a>, ועל קביעת תקציב ב<a href="/guides/ad-budget">מדריך לתקציב פרסום</a>. אחוז הסגירה תלוי מאוד במהירות התגובה, ראו <a href="/guides/lead-response-time">מדריך לזמן תגובה ללידים</a>.</p>
+<h2>שאלות נפוצות</h2>
+${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
+</article>
+${leadBox(g).replace('רוצים שנעשה את זה בשבילכם?', 'רוצים לדעת אם המספרים האלה ריאליים בתחום שלכם?')}`;
+  const js = `<script>(function(){var $=function(i){return document.getElementById(i)},nf=new Intl.NumberFormat('he-IL',{maximumFractionDigits:0});
+function n(i){var v=parseFloat($(i).value);return isFinite(v)&&v>=0?v:0}
+function ils(v){return (v<0?'-':'')+'₪'+nf.format(Math.abs(Math.round(v)))}
+function calc(){var c=n('c-cust'),cl=n('c-close')/100,cpl=n('c-cpl'),pr=n('c-profit'),m=$('cmsg');
+if(!c||!cl||cl>1){['r-leads','r-budget','r-cac','r-net'].forEach(function(i){$(i).textContent='-'});m.textContent=cl>1?'אחוז הסגירה צריך להיות בין 1 ל-100.':'מלאו את כל השדות.';return}
+var leads=Math.ceil(c/cl),bud=leads*cpl,cac=cpl/cl,net=c*pr-bud;
+$('r-leads').textContent=nf.format(leads);$('r-budget').textContent=ils(bud);$('r-cac').textContent=ils(cac);$('r-net').textContent=ils(net);
+$('r-net').className=net<0?'neg':'';
+m.textContent=!pr?'':net>=0?'לפי המספרים האלה הפרסום משתלם: כל לקוח עולה '+ils(cac)+' ומשאיר '+ils(pr)+' רווח.':'לפי המספרים האלה הפרסום מפסיד: כל לקוח עולה '+ils(cac)+', יותר מהרווח ממנו. כדאי לשפר את אחוז הסגירה או את העלות לליד.'}
+document.getElementById('calc').addEventListener('input',calc);calc()})();</script>`;
+  const ld = [
+    { '@type': 'WebApplication', '@id': url + '#app', name: g.title, url, description: desc, inLanguage: 'he-IL', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'ILS' }, publisher: PUBLISHER },
+    { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [['ראשי', '/'], ['מדריכים', '/guides'], [g.title, '/guides/' + g.slug]].map(([nm, u], i) => ({ '@type': 'ListItem', position: i + 1, name: nm, item: SITE + u })) }
+  ];
+  fs.writeFileSync(path.join(PUB, 'guides', g.slug + '.html'), shell({ title: 'מחשבון תקציב פרסום: כמה לידים ותקציב צריך כדי לקבל לקוחות | Kidum Digital', desc, url, og: SITE + '/og/home.jpg', ld, body, active: 'article', extra: MBAR(g) + LEADJS + js }));
+  out.push({ route: '/guides/' + g.slug, url, title: g.title, desc, date: '2026-12-28', updated: today, text: desc + '\n\nנוסחה: לידים = לקוחות רצויים / אחוז סגירה. תקציב = לידים × עלות לליד. עלות ללקוח = עלות לליד / אחוז סגירה. רווח אחרי פרסום = לקוחות × רווח מלקוח − תקציב.\n\n' + faq.map(([q, a]) => q + ' ' + a).join('\n'), faq });
+}
 function buildGuides() {
   const list = loadAll();
   fs.mkdirSync(path.join(PUB, 'guides'), { recursive: true });
@@ -213,15 +281,12 @@ function buildGuides() {
 <h1>${esc(g.title)}</h1>
 <div class="meta"><span>מאת <a href="/about">ברק לוי</a>, Kidum Digital</span><span>עודכן: <time datetime="${upd}">${heDate(upd)}</time></span><span>${mins} דקות קריאה</span></div>
 <div class="tldr"><strong>בקצרה</strong><ul>${g.tldr.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+${g.service === 'paid-advertising' ? '<a class="calcl" href="/guides/ad-budget-calculator"><b>מחשבון תקציב פרסום</b><span>בדקו כמה לידים ותקציב צריך כדי להגיע למספר הלקוחות שאתם רוצים ←</span></a>' : ''}
 ${midCta(html, g)}
 <h2>שאלות נפוצות</h2>
 ${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 </article>
-<aside class="box" id="lead" aria-labelledby="lead-h"><h2 id="lead-h">רוצים שנעשה את זה בשבילכם?</h2><p>השאירו פרטים לשיחת ייעוץ חינם של 20 דקות: נבין את העסק, נבדוק מה המצב היום, ונגיד בכנות מה כדאי לעשות קודם. בלי התחייבות.</p>
-<form data-clarity-mask="true" class="lf" id="lf" novalidate data-svc="${esc(SVC[g.service])}" data-page="guides/${g.slug}"><div class="g3"><label>שם מלא<input id="lf-n" name="name" autocomplete="name" required></label><label>טלפון<input id="lf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>שם העסק<input id="lf-b" name="business" autocomplete="organization" required></label></div>
-<label class="hp" aria-hidden="true">אל תמלאו<input id="lf-hp" tabindex="-1" autocomplete="off"></label>
-<button class="cta" type="submit">${BOLT}חזרו אליי</button><p class="err" id="lf-e" role="alert"></p><small>נחזור אליכם בשעות הפעילות, בדרך כלל עוד באותו יום. הפרטים נשמרים לפי <a href="/privacy">מדיניות הפרטיות</a>.</small></form>
-<div class="row"><a class="ghost" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">מעדיפים וואטסאפ?</a><a class="ghost" href="/services/${g.service}">על שירות ${esc(SVC[g.service])}</a></div></aside>
+${leadBox(g)}
 <div class="author"><div class="av">${BOLT}</div><p><b>ברק לוי</b>, מייסד ומנכ״ל Kidum Digital. מנהל קמפיינים, אתרים ומערכות CRM לעסקים בישראל מאז 2017. <a href="/about">עוד עלינו</a></p></div>
 <h2>מדריכים נוספים</h2>
 <div class="cards">${related.map(card).join('')}</div>`;
@@ -235,6 +300,7 @@ ${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
     fs.writeFileSync(path.join(PUB, 'guides', g.slug + '.html'), shell({ title: g.seo, desc: g.desc, url, og: ogOf(g), ld, body, active: 'article', extra: MBAR(g) + LEADJS }));
     out.push({ route: '/guides/' + g.slug, url, title: g.title, desc: g.desc, date: g.date, updated: upd, text: `${g.tldr.join('\n')}\n\n${txt(html.replace(/<\/(p|li|h2|h3)>/g, '\n'))}\n\n${g.faq.map(([q, a]) => q + ' ' + a).join('\n')}`, faq: g.faq });
   }
+  buildCalc(out);
   const iurl = SITE + '/guides', idesc = 'מדריכים מעשיים בעברית על קמפיינים ממומנים, בניית אתרים, CRM, בוטים של AI וקידום אורגני ב-Google וב-ChatGPT, מהצוות של Kidum Digital.';
   fs.writeFileSync(path.join(PUB, 'guides.html'), shell({ title: 'מדריכים לשיווק דיגיטלי: קמפיינים, אתרים, CRM, AI ו-SEO | Kidum Digital', desc: idesc, url: iurl, og: SITE + '/og/home.jpg', active: 'index',
     ld: [{ '@type': 'CollectionPage', '@id': iurl + '#collection', url: iurl, name: 'מדריכים לשיווק דיגיטלי', description: idesc, inLanguage: 'he-IL', isPartOf: { '@id': SITE + '/#website' }, publisher: PUBLISHER,
@@ -242,6 +308,7 @@ ${g.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></
       { '@type': 'BreadcrumbList', itemListElement: [['ראשי', '/'], ['מדריכים', '/guides']].map(([n, u], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + u })) }],
     body: `<div class="wide" id="top" style="margin:0 auto"><nav class="crumb" aria-label="פירורי לחם"><a href="/">ראשי</a> / <span aria-current="page">מדריכים</span></nav>
 <h1>מדריכים לשיווק דיגיטלי</h1><p style="color:var(--mute);max-width:62ch">תשובות ישירות לשאלות שבעלי עסקים שואלים אותנו כל שבוע: כמה עולה קמפיין, איך בוחרים סוכנות, מה זה CRM, ואיך מופיעים בגוגל וב-ChatGPT. בלי מילים גדולות, עם דוגמאות אמיתיות.</p>
+<a class="calcl" href="/guides/ad-budget-calculator"><b>חדש: מחשבון תקציב פרסום</b><span>כמה לידים ותקציב צריך כדי לקבל את מספר הלקוחות שאתם רוצים? ←</span></a>
 <nav class="topics" aria-labelledby="tp-h"><p id="tp-h">בחרו נושא, ונקפוץ ישר למדריכים שלו:</p><div class="tp">${Object.entries(TOPICS).filter(([k]) => list.some(g => tkey(g) === k)).map(([k, n]) => `<a href="#${k}"><span><b>${esc(n)}</b><small>${list.filter(g => tkey(g) === k).length} מדריכים</small></span><i aria-hidden="true">↓</i></a>`).join('')}</div></nav>
 ${Object.entries(TOPICS).filter(([k]) => list.some(g => tkey(g) === k)).map(([k, n]) => `<section id="${k}" class="sec"><div class="sh"><h2>${esc(n)} <small>${list.filter(g => tkey(g) === k).length} מדריכים</small></h2><a href="#top" class="up">לכל הנושאים ↑</a></div><div class="cards">${list.filter(g => tkey(g) === k).map(card).join('')}</div></section>`).join('\n')}
 <aside class="box" aria-label="שיחת ייעוץ"><h2>יש לכם שאלה שלא מופיעה כאן?</h2><p>שלחו לנו הודעה, ונענה בעצמנו. אם השאלה חוזרת, היא תהפוך למדריך הבא.</p><div class="row"><a class="cta" href="/#contact">${BOLT}בואו נדבר</a><a class="ghost" href="https://wa.me/972509092293" rel="noopener">וואטסאפ</a></div></aside></div>`.replace('<main', '<main')
