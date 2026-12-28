@@ -46,6 +46,15 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 .box{margin:48px 0 0;background:var(--ink);color:#fff;border-radius:24px;padding:28px}
 .box h2{margin:0 0 8px;color:#fff}.box p{color:#c7cfda;margin:0 0 18px}
 #lead{scroll-margin-top:84px}
+.calc{display:grid;gap:14px;margin:24px 0;padding:22px;border-radius:20px;background:var(--paper);border:1px solid #e3e8ee}
+@media(min-width:700px){.calc{grid-template-columns:1fr 1fr}}
+.cf{display:grid;gap:6px}.cf>span:first-child{font-weight:700;color:var(--ink)}.cf small{color:var(--mute);font-size:13px}
+.ci{display:flex;align-items:center;gap:8px}.ci input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #cfd8e3;background:#fff;color:var(--ink)}
+.ci input:focus{outline:2px solid var(--teal);outline-offset:1px}.ci em{font-style:normal;color:var(--mute);min-width:3.5em}
+.cres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}@media(min-width:700px){.cres{grid-template-columns:repeat(4,1fr)}}
+.cres div{background:var(--ink);color:#fff;border-radius:16px;padding:16px;display:grid;gap:4px}.cres span{color:#c7cfda;font-size:14px}.cres b{font-size:1.5rem}.cres b.neg{color:#ffb4a8}
+.cmsg{font-weight:700;color:var(--ink);min-height:1.5em}
+.calcl{display:grid;gap:4px;margin:18px 0 0;padding:16px 20px;border-radius:18px;background:var(--ink);color:#fff;text-decoration:none}.calcl span{color:#c7cfda}.calcl:hover b{color:var(--teal)}
 .lf{display:grid;gap:10px;margin:0 0 14px}.lf label{display:grid;gap:4px;font-size:14px;color:#c7cfda}
 .lf input{font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff12;color:#fff}
 .lf input:focus{outline:2px solid var(--teal);outline-offset:1px}.lf .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -97,6 +106,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 <h1>טיקטוק אורגני לעסקים: איך מקבלים חשיפה בלי לשלם על פרסום</h1>
 <div class="meta"><span>מאת <a href="/about">ברק לוי</a>, Kidum Digital</span><span>עודכן: <time datetime="2026-12-24">24 בדצמבר 2026</time></span><span>3 דקות קריאה</span></div>
 <div class="tldr"><strong>בקצרה</strong><ul><li>בטיקטוק גם חשבון חדש יכול להגיע לקהל גדול, כי ההמלצות לא תלויות רק במספר העוקבים.</li><li>מה שקובע הוא איך הצופים מגיבים: צפייה עד הסוף, צפייה חוזרת, שיתופים ותגובות.</li><li>תוכן עסקי שמצליח הוא לרוב מלמד, מאחורי הקלעים או אישי, ולא פרסומי.</li><li>אנשים מחפשים בתוך טיקטוק, ולכן כדאי להשתמש במילים שהקהל מחפש בכיתוב ובטקסט על המסך.</li></ul></div>
+
 <h2>איך טיקטוק מחליט מי יראה את הסרטון</h2><p>טיקטוק מסבירה שההמלצות בדף "בשבילך" מבוססות על האינטראקציות של המשתמשים: מה הם צופים עד הסוף, מה הם משתפים, על מה הם מגיבים ומה הם מחפשים. מספר העוקבים הוא לא הגורם המרכזי. לכן עסק קטן יכול להגיע לקהל גדול, אם הסרטון מעניין.</p>
 <h2>איזה תוכן עסקי מצליח</h2><ul><li><strong>לימוד:</strong> "3 דברים לבדוק לפני ש...", "הטעות שכולם עושים ב...".</li><li><strong>מאחורי הקלעים:</strong> איך נראה יום עבודה, איך מכינים, מתקנים, בונים.</li><li><strong>לפני ואחרי</strong> וטרנספורמציות.</li><li><strong>תגובה לשאלה או לתגובה:</strong> טיקטוק מאפשרת להגיב לתגובה בסרטון.</li><li><strong>אישי:</strong> בעל העסק מספר, מודה בטעויות, משתף.</li></ul>
 <p>מה פחות עובד: סרטון שנראה כמו פרסומת טלוויזיה, או פתיחה בלוגו.</p>
@@ -113,7 +123,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
 <details><summary>האם חשבון עסקי מגביל את המוזיקה?</summary><p>בחשבונות עסקיים הגישה מוגבלת לספריית מוזיקה מסחרית שמותרת לשימוש עסקי. זה נועד להגן מפני בעיות זכויות יוצרים.</p></details>
 </article>
 <aside class="box" id="lead" aria-labelledby="lead-h"><h2 id="lead-h">רוצים שנעשה את זה בשבילכם?</h2><p>השאירו פרטים לשיחת ייעוץ חינם של 20 דקות: נבין את העסק, נבדוק מה המצב היום, ונגיד בכנות מה כדאי לעשות קודם. בלי התחייבות.</p>
-<form data-clarity-mask="true" class="lf" id="lf" novalidate data-svc="סושיאל ותוכן" data-page="guides/tiktok-organic-business"><div class="g3"><label>שם מלא<input id="lf-n" name="name" autocomplete="name" required></label><label>טלפון<input id="lf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>שם העסק<input id="lf-b" name="business" autocomplete="organization" required></label></div>
+<form data-clarity-mask="true" class="lf" id="lf" novalidate data-svc="סושיאל ותוכן" data-page="guides/tiktok-organic-business" data-k="soc"><div class="g3"><label>שם מלא<input id="lf-n" name="name" autocomplete="name" required></label><label>טלפון<input id="lf-p" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>שם העסק<input id="lf-b" name="business" autocomplete="organization" required></label></div>
 <label class="hp" aria-hidden="true">אל תמלאו<input id="lf-hp" tabindex="-1" autocomplete="off"></label>
 <button class="cta" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 1.5L4 14h7l-1.5 8.5L20 9.5h-7z"/></svg>חזרו אליי</button><p class="err" id="lf-e" role="alert"></p><small>נחזור אליכם בשעות הפעילות, בדרך כלל עוד באותו יום. הפרטים נשמרים לפי <a href="/privacy">מדיניות הפרטיות</a>.</small></form>
 <div class="row"><a class="ghost" data-ev="whatsapp_click" href="https://wa.me/972509092293?text=%D7%94%D7%99%D7%99%2C%20%D7%A7%D7%A8%D7%90%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%22%D7%98%D7%99%D7%A7%D7%98%D7%95%D7%A7%20%D7%90%D7%95%D7%A8%D7%92%D7%A0%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%D7%99%D7%9D%3A%20%D7%90%D7%99%D7%9A%20%D7%9E%D7%A7%D7%91%D7%9C%D7%99%D7%9D%20%D7%97%D7%A9%D7%99%D7%A4%D7%94%20%D7%91%D7%9C%D7%99%20%D7%9C%D7%A9%D7%9C%D7%9D%20%D7%A2%D7%9C%20%D7%A4%D7%A8%D7%A1%D7%95%D7%9D%22%20%D7%91%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%94" rel="noopener">מעדיפים וואטסאפ?</a><a class="ghost" href="/services/social-media">על שירות סושיאל ותוכן</a></div></aside>
@@ -138,7 +148,7 @@ var d={name:v('lf-n'),phone:v('lf-p').replace(/[^\d+]/g,''),business:v('lf-b'),s
 if(d.name.length<2){E.textContent='נא למלא שם מלא.';document.getElementById('lf-n').focus();return}
 if(d.phone.replace(/\D/g,'').length<9){E.textContent='נא למלא מספר טלפון תקין.';document.getElementById('lf-p').focus();return}
 if(!d.business){E.textContent='נא למלא את שם העסק.';document.getElementById('lf-b').focus();return}
-try{sessionStorage.setItem('kd_name',d.name)}catch(e){}
+try{sessionStorage.setItem('kd_name',d.name);sessionStorage.setItem('kd_svc',f.dataset.k||'')}catch(e){}
 if(d.hp){location.href='/thank-you';return}
 busy=true;var b=f.querySelector('button'),t=b.innerHTML;b.disabled=true;b.textContent='שולחים...';
 if(!tok||tok==='…'){getTok();await new Promise(function(r){setTimeout(r,1500)})}

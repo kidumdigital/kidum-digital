@@ -95,5 +95,6 @@ export default [
  "https://kidum.digital/guides/whatsapp-business-api",
  "https://kidum.digital/guides/whatsapp-leads-crm",
  "https://kidum.digital/guides/wordpress-wix-custom",
- "https://kidum.digital/guides/youtube-ads"
+ "https://kidum.digital/guides/youtube-ads",
+ "https://kidum.digital/guides/ad-budget-calculator"
 ];
