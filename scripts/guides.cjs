@@ -179,7 +179,7 @@ function midCta(html, g) {
   let n = 0;
   return html.replace(/<h2[ >]/g, m => (++n === 3 ? box + '\n' + m : m));
 }
-const MBAR = g => `<div class="mbar" aria-label="יצירת קשר"><a class="w" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">וואטסאפ</a><a class="c" data-ev="phone_click" href="tel:+972772313548">התקשרו</a><a class="f" href="#lead">לשיחה חינם</a></div>`;
+const MBAR = g => `<div class="mbar" aria-label="יצירת קשר"><a class="w" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">וואטסאפ</a><a class="c" data-ev="phone_click" href="tel:+972772313548">התקשרו</a><a class="f" href="#lead">השאירו פרטים</a></div>`;
 const LEADJS = `<script>(function(){var f=document.getElementById('lf');if(!f)return;document.body.classList.add('hasbar');var tok=null,t0=0,busy=false,E=document.getElementById('lf-e');
 function v(i){return (document.getElementById(i).value||'').trim()}
 function getTok(){if(tok)return;tok='…';t0=Date.now();fetch('/api/lead?t=1').then(function(r){return r.json()}).then(function(j){tok=j.tok||null}).catch(function(){tok=null})}
