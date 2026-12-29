@@ -1,7 +1,7 @@
 /* Legal pages + About page content. Legal texts are drafts for a lawyer's review.
    Placeholders in [brackets] must be completed before launch. */
 (function(){
-const CO='Kidum Digital (קידום דיגיטל), עוסק מורשה מס׳ 206297772, בבעלות ברק לוי',MAIL='info@kidum.digital',TEL='077-2313548',CTEL='050-909-2293',UPD='19 בדצמבר 2026';
+const CO='Kidum Digital (קידום דיגיטל), עוסק מורשה מס׳ 206297772, בבעלות ברק לוי',MAIL='info@kidum.digital',TEL='050-9092293',CTEL='050-909-2293',UPD='19 בדצמבר 2026';
 const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
 const upd=`<p class="upd">עודכן לאחרונה: ${UPD}</p>`;
 window.LEGAL2={

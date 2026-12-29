@@ -47,8 +47,8 @@ const ORG = {
   url: SITE + '/', logo: { '@type': 'ImageObject', url: SITE + '/icon-512.png', width: 512, height: 512 }, image: SITE + '/og.png',
   description: 'סוכנות שיווק דיגיטלי מישראל, פעילה מאז 2017: קידום ממומן, בניית אתרים, CRM ואוטומציות, סוכני AI, קידום אורגני (SEO ו-GEO) וניהול סושיאל.',
   foundingDate: '2017', founder: { '@id': SITE + '/about#barak' },
-  telephone: '+972-77-231-3548', areaServed: { '@type': 'Country', name: 'Israel' }, address: { '@type': 'PostalAddress', addressCountry: 'IL' },
-  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: '+972-77-231-3548', availableLanguage: ['he', 'en'], hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '20:00' } },
+  telephone: '+972-50-909-2293', areaServed: { '@type': 'Country', name: 'Israel' }, address: { '@type': 'PostalAddress', addressCountry: 'IL' },
+  contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: '+972-50-909-2293', availableLanguage: ['he', 'en'], hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '20:00' } },
                  { '@type': 'ContactPoint', contactType: 'customer support', telephone: '+972-50-909-2293', url: 'https://wa.me/972509092293', availableLanguage: ['he'] }],
   openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '08:00', closes: '20:00' },
   sameAs: ['https://www.instagram.com/kidum.digital/'],
@@ -182,7 +182,7 @@ function compose(route, d) {
   const faqAll = [['כללי', out['/'].homeFaq], ...Object.values(SL).map(sl => [META['/services/' + sl][0].split(' | ')[0], out['/services/' + sl].faq])];
   const guidesMd = `\n\n## מדריכים\n- [כל המדריכים](${G.index.url})\n` + G.guides.map(g => `- [${g.title}](${g.url}): ${g.desc}`).join('\n');
   fs.writeFileSync(path.join(PUB, 'llms.txt'), llmsBase + guidesMd + '\n\n## שאלות נפוצות\n' + faqAll.map(([h, qa]) => qa.length ? `\n### ${h}\n` + qa.map(([q, a2]) => `- **${txt(q)}** ${txt(a2)}`).join('\n') : '').join('\n') + `\n\n_עודכן: ${TODAY}_\n`);
-  fs.writeFileSync(path.join(PUB, 'llms-full.txt'), `# Kidum Digital (קידום דיגיטל) - תוכן האתר המלא\n\n> ${META['/'][1]}\n\nאתר: ${SITE}/ · טלפון: 077-2313548 · וואטסאפ: 050-909-2293 · שעות: א׳–ה׳ 08:00–20:00\n\n` +
+  fs.writeFileSync(path.join(PUB, 'llms-full.txt'), `# Kidum Digital (קידום דיגיטל) - תוכן האתר המלא\n\n> ${META['/'][1]}\n\nאתר: ${SITE}/ · טלפון: 050-9092293 · וואטסאפ: 050-909-2293 · שעות: א׳–ה׳ 08:00–20:00\n\n` +
     llm.filter(([r]) => !LEGAL.includes(r.slice(1))).map(([r, t, x]) => `---\n\n## ${t.split(' | ')[0]}\nURL: ${SITE}${r === '/' ? '/' : r}\n\n${x.replace(/\n{3,}/g, '\n\n').trim()}\n`).join('\n') +
     G.guides.map(g => `---\n\n## מדריך: ${g.title}\nURL: ${g.url}\nעודכן: ${g.updated}\n\n${g.text.replace(/\n{3,}/g, '\n\n').trim()}\n`).join('\n'));
   console.log('syntax ok · built', ROUTES.length, 'pages');

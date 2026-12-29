@@ -259,7 +259,7 @@ async function fsend(){if(fBusy)return;const d=leadData();try{sessionStorage.set
   const r=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:ac.signal,keepalive:true});clearTimeout(tm);
   if(!r.ok)throw new Error(r.status);
   nav('/thank-you')}
- catch(e){$('err').innerHTML=`משהו השתבש בשליחה. <a href="${leadWa(d)}" target="_blank" rel="noopener">שלחו לנו את הפרטים בוואטסאפ</a> או התקשרו 077-2313548.`}
+ catch(e){$('err').innerHTML=`משהו השתבש בשליחה. <a href="${leadWa(d)}" target="_blank" rel="noopener">שלחו לנו את הפרטים בוואטסאפ</a> או התקשרו 050-9092293.`}
  finally{fBusy=false;bt.disabled=false;bt.textContent=t0}}
 (()=>{try{const q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','ttclid'].forEach(k=>{const x=q.get(k);if(x)sessionStorage.setItem('kd_'+k,x)})}catch(e){}})();
 $('back').onclick=()=>fstep(Math.max(0,fsI-1));

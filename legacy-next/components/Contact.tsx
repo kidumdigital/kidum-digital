@@ -45,7 +45,7 @@ export default function Contact() {
               <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center text-xl flex-shrink-0">📞</div>
               <div>
                 <div className="text-light font-bold mb-1">טלפון</div>
-                <a href="tel:0772313548" className="text-light/60 hover:text-primary transition-colors text-lg">077-2313548</a>
+                <a href="tel:0509092293" className="text-light/60 hover:text-primary transition-colors text-lg">050-9092293</a>
               </div>
             </div>
 
@@ -62,7 +62,7 @@ export default function Contact() {
               <div>
                 <div className="text-light font-bold mb-1">WhatsApp</div>
                 <a
-                  href="https://wa.me/972772313548"
+                  href="https://wa.me/972509092293"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white font-semibold px-5 py-2.5 rounded-full transition-colors text-sm mt-1"
