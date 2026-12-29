@@ -148,11 +148,11 @@ if(d.name.length<2){E.textContent='נא למלא שם מלא.';document.getEleme
 if(d.phone.replace(/\D/g,'').length<9){E.textContent='נא למלא מספר טלפון תקין.';document.getElementById('lf-p').focus();return}
 if(!d.business){E.textContent='נא למלא את שם העסק.';document.getElementById('lf-b').focus();return}
 try{sessionStorage.setItem('kd_name',d.name);sessionStorage.setItem('kd_svc',f.dataset.k||'')}catch(e){}
-if(d.hp){location.href='/thank-you';return}
+if(d.hp){location.href='/thanks';return}
 busy=true;var b=f.querySelector('button'),t=b.innerHTML;b.disabled=true;b.textContent='שולחים...';
 if(!tok||tok==='…'){getTok();await new Promise(function(r){setTimeout(r,1500)})}
 var wait=2600-(Date.now()-t0);if(wait>0)await new Promise(function(r){setTimeout(r,wait)});d.tok=tok;d.el=t0?Date.now()-t0:0;
-try{var r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true});if(!r.ok)throw 0;location.href='/thank-you'}
+try{var r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true});if(!r.ok)throw 0;location.href='/thanks'}
 catch(x){E.innerHTML='משהו השתבש בשליחה. <a href="'+wa(d)+'" rel="noopener">שלחו לנו את הפרטים בוואטסאפ</a> או התקשרו 077-2313548.';busy=false;b.disabled=false;b.innerHTML=t}});
 document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(!a)return;try{if(window.gtag)gtag('event',a.dataset.ev,{page_path:location.pathname});if(window.dataLayer)dataLayer.push({event:a.dataset.ev})}catch(x){}});
 })();</script>

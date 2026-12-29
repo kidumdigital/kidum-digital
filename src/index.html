@@ -1997,7 +1997,7 @@ function legacyHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}
  if(m&&SLR[m[1]])to='/services/'+h;else if(h==='about'||h==='thank-you'||LEGAL[h])to='/'+h;
  if(to){history.replaceState(null,'',to+location.search);return true}return false}
 function nav(to){if(to!==curPath()||location.hash)history.pushState(null,'',to);transition(route)}
-function route(){document.body.classList.remove('nf');document.body.classList.remove('svc');const p=curPath(),h=p.slice(1),sm=p.match(/^\/services\/([a-z-]+)(?:\/(\d+))?$/);
+function route(){if(/^\/thanks\/?$/.test(location.pathname))history.replaceState(null,'','/thank-you'+location.search);document.body.classList.remove('nf');document.body.classList.remove('svc');const p=curPath(),h=p.slice(1),sm=p.match(/^\/services\/([a-z-]+)(?:\/(\d+))?$/);
  const m=sm,key=m&&SLR[m[1]];
  if(key){document.body.classList.add('page','svc');page(key,m[2]!==undefined?+m[2]:-1);reveal();
   jumpTop();

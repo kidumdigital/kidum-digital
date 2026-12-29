@@ -521,6 +521,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/thanks",
+      "destination": "/"
+    },
+    {
       "source": "/services/:slug/:n(\\d+)",
       "destination": "/services/:slug"
     }
