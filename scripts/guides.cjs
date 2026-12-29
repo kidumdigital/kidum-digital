@@ -121,7 +121,7 @@ function shell({ title, desc, url, og, ld, body, active, extra = '' }) {
 ${body}
 </main>
 <footer><div class="in">
-<span>© 2017–${new Date().getFullYear()} Kidum Digital · סוכנות שיווק דיגיטלי · <a href="tel:+972772313548">077-2313548</a> · <a href="https://wa.me/972509092293" rel="noopener">וואטסאפ</a></span>
+<span>© 2017–${new Date().getFullYear()} Kidum Digital · סוכנות שיווק דיגיטלי · <a href="tel:+972509092293">050-9092293</a> · <a href="https://wa.me/972509092293" rel="noopener">וואטסאפ</a></span>
 <ul><li><a href="/services/paid-advertising">קידום ממומן</a></li><li><a href="/services/website-building">בניית אתרים</a></li><li><a href="/services/crm-automation">CRM</a></li><li><a href="/services/ai-agents">סוכני AI</a></li><li><a href="/services/seo">SEO ו-GEO</a></li><li><a href="/privacy">פרטיות</a></li><li><a href="/cookies">עוגיות</a></li><li><a href="/a11y-statement">הצהרת נגישות</a></li></ul>
 </div></footer>
 <div class="ck" id="ck" role="region" aria-label="הודעת עוגיות" hidden><span>אנחנו משתמשים בעוגיות כדי לשפר את האתר ולמדוד קמפיינים. <a href="/cookies">פרטים</a></span><button type="button" data-v="all">אישור</button><button type="button" data-v="necessary">רק הכרחיות</button></div>
@@ -194,7 +194,7 @@ const leadBox = g => `<aside class="box" id="lead" aria-labelledby="lead-h"><h2 
 <label class="hp" aria-hidden="true">אל תמלאו<input id="lf-hp" tabindex="-1" autocomplete="off"></label>
 <button class="cta" type="submit">${BOLT}חזרו אליי</button><p class="err" id="lf-e" role="alert"></p><small>נחזור אליכם בשעות הפעילות, בדרך כלל עוד באותו יום. הפרטים נשמרים לפי <a href="/privacy">מדיניות הפרטיות</a>.</small></form>
 <div class="row"><a class="ghost" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">מעדיפים וואטסאפ?</a><a class="ghost" href="/services/${g.service}">על שירות ${esc(SVC[g.service])}</a></div></aside>`;
-const MBAR = g => `<div class="mbar" aria-label="יצירת קשר"><a class="w" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">וואטסאפ</a><a class="c" data-ev="phone_click" href="tel:+972772313548">התקשרו</a><a class="f" href="#lead">השאירו פרטים</a></div>`;
+const MBAR = g => `<div class="mbar" aria-label="יצירת קשר"><a class="w" data-ev="whatsapp_click" href="${waGuide(g)}" rel="noopener">וואטסאפ</a><a class="c" data-ev="phone_click" href="tel:+972509092293">התקשרו</a><a class="f" href="#lead">השאירו פרטים</a></div>`;
 const LEADJS = `<script>(function(){var f=document.getElementById('lf');if(!f)return;document.body.classList.add('hasbar');var tok=null,t0=0,busy=false,E=document.getElementById('lf-e');
 function v(i){return (document.getElementById(i).value||'').trim()}
 function getTok(){if(tok)return;tok='…';t0=Date.now();fetch('/api/lead?t=1').then(function(r){return r.json()}).then(function(j){tok=j.tok||null}).catch(function(){tok=null})}
@@ -212,7 +212,7 @@ busy=true;var b=f.querySelector('button'),t=b.innerHTML;b.disabled=true;b.textCo
 if(!tok||tok==='…'){getTok();await new Promise(function(r){setTimeout(r,1500)})}
 var wait=2600-(Date.now()-t0);if(wait>0)await new Promise(function(r){setTimeout(r,wait)});d.tok=tok;d.el=t0?Date.now()-t0:0;
 try{var r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),keepalive:true});if(!r.ok)throw 0;location.href='/thanks'}
-catch(x){E.innerHTML='משהו השתבש בשליחה. <a href="'+wa(d)+'" rel="noopener">שלחו לנו את הפרטים בוואטסאפ</a> או התקשרו 077-2313548.';busy=false;b.disabled=false;b.innerHTML=t}});
+catch(x){E.innerHTML='משהו השתבש בשליחה. <a href="'+wa(d)+'" rel="noopener">שלחו לנו את הפרטים בוואטסאפ</a> או התקשרו 050-9092293.';busy=false;b.disabled=false;b.innerHTML=t}});
 document.addEventListener('click',function(e){var a=e.target.closest('[data-ev]');if(!a)return;try{if(window.gtag)gtag('event',a.dataset.ev,{page_path:location.pathname});if(window.dataLayer)dataLayer.push({event:a.dataset.ev})}catch(x){}});
 })();</script>`;
 

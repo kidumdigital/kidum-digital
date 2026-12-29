@@ -29,11 +29,11 @@ export default function Footer() {
           <div>
             <h4 className="text-light font-semibold mb-4">צור קשר</h4>
             <ul className="space-y-3 text-light/40 text-sm">
-              <li><a href="tel:0772313548" className="hover:text-primary transition-colors">077-2313548</a></li>
+              <li><a href="tel:0509092293" className="hover:text-primary transition-colors">050-9092293</a></li>
               <li>ימים א׳–ו׳ | 8:00–20:00</li>
               <li>
                 <a
-                  href="https://wa.me/972772313548"
+                  href="https://wa.me/972509092293"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors"

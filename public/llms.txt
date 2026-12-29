@@ -18,7 +18,7 @@ Kidum Digital is an Israeli digital marketing agency (since 2017) offering paid 
 - [שיחת ייעוץ חינם](https://kidum.digital/#contact)
 
 ## פרטי קשר
-- טלפון: 077-2313548
+- טלפון: 050-9092293
 - וואטסאפ: 050-909-2293 (https://wa.me/972509092293)
 - שעות: א׳–ה׳ 08:00–20:00
 - אינסטגרם: https://www.instagram.com/kidum.digital/
