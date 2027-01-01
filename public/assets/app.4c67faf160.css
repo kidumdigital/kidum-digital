@@ -1442,3 +1442,4 @@ html{overflow-x:clip}
 .kick.succ svg{transform:rotate(calc(var(--sk)*-14deg)) scale(calc(1 + var(--sk)*.3))}
 @media(max-width:620px){.kick.succ{transform:scale(calc(1 + var(--sk)*.12));max-width:calc(100vw - 40px);font-size:.95rem;padding:6px 14px}}
 @media(max-width:860px){.case .chead{order:0}.case .phw{order:1}.case>div:not(.chead):not(.phw){order:2}}
+.fpart{display:inline-block;margin-top:18px;opacity:.9;transition:opacity .2s}.fpart:hover{opacity:1}.fpart img{display:block;width:120px;height:auto}
